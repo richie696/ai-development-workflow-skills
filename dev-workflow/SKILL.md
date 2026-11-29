@@ -2,7 +2,7 @@
 name: dev-workflow
 description: "Plan and maintain vision-led standard-product workflows and multi-audience documentation, tracing customer problems through capability maps, progressively refined features, requirements, architecture, design, test cases, releases, and feedback. Use for 标准产品规划、产品愿景落地、功能逐层细化、版本任务拆分、Draft/Beta 契约优先交付、多人并行与回归范围裁剪、客户/产品/研发/运维文档体系 and legacy-document migration. Not for an isolated bug fix, routine code edit, or slide formatting alone."
 metadata:
-  version: "1.0.1"
+  version: "1.1.0"
 ---
 
 # 开发工作流
@@ -50,7 +50,7 @@ metadata:
 
 ## 从版本边界到可认领任务
 
-需求和版本范围由项目主管确认。概要设计与分工一起形成模块职责、关键数据归属、接口 Draft、开工与验收依赖。对实际阻塞下游的接口，详细设计期间由双方优先对齐并交付可引用的 Beta 代码。独立任务直接推进。每张卡分配验证断言、取证人及代码和文档写入范围。按[任务分解与交付](references/task-delivery.md)执行，已有清单保留任务身份、进度与未决事项。
+需求和版本范围由项目主管确认。概要设计与分工一起形成模块职责、关键数据归属、接口 Draft、开工与验收依赖。对实际阻塞下游的接口，详细设计期间由双方优先对齐并交付可引用的 Beta 代码。独立任务直接推进。每张卡分配验证断言、取证人及代码和文档写入范围。创建版本开发清单时，一并交付任务总清单与按分工拆出的引用型子清单。任务定义、勾选状态和验收入口统一维护在总清单。按[任务分解与交付](references/task-delivery.md)执行，已有清单保留任务身份、进度与未决事项。
 
 ## 按任务加载参考
 
