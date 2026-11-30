@@ -8,9 +8,9 @@ A reusable, plugin-first workflow for AI-assisted software development. It conne
 
 | Skill | Version | Responsibility |
 |---|---:|---|
-| [dev-workflow](dev-workflow/SKILL.md) | 1.1.0 | Product scope, requirements, master task checklists and linked workstream indexes, Draft/Beta contract-first delivery, parallel work, and documentation lifecycle |
-| [dev-design-guardrails](dev-design-guardrails/SKILL.md) | 1.0.1 | Module responsibilities, data ownership, dependency direction, plugin boundaries, and compatibility |
-| [dev-test-engineering](dev-test-engineering/SKILL.md) | 1.0.1 | Acceptance mapping, layered verification, regression scope, evidence reuse, and release gates |
+| [dev-workflow](dev-workflow/SKILL.md) | 1.1.1 | Product scope, requirements, master task checklists and linked workstream indexes, Draft/Beta contract-first delivery, parallel work, and documentation lifecycle |
+| [dev-design-guardrails](dev-design-guardrails/SKILL.md) | 1.0.2 | Module responsibilities, data ownership, dependency direction, plugin boundaries, and compatibility |
+| [dev-test-engineering](dev-test-engineering/SKILL.md) | 1.0.2 | Acceptance mapping, layered verification, regression scope, evidence reuse, and release gates |
 
 ### How they work together
 

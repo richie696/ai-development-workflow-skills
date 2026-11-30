@@ -8,7 +8,7 @@ body:
     attributes:
       label: Skill or installer
       description: Include the Skill name and version, or the script name.
-      placeholder: dev-workflow 1.0.1
+      placeholder: dev-workflow 1.1.1
     validations:
       required: true
   - type: input

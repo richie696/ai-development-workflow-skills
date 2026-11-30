@@ -2,7 +2,7 @@
 name: dev-workflow
 description: "Plan and maintain vision-led standard-product workflows and multi-audience documentation, tracing customer problems through capability maps, progressively refined features, requirements, architecture, design, test cases, releases, and feedback. Use for standard product planning, product vision, progressive feature refinement, release task breakdown, Draft/Beta contract-first delivery, parallel work, regression scope, and customer/product/engineering/operations documentation or legacy-document migration. Not for an isolated bug fix, routine code edit, or slide formatting alone."
 metadata:
-  version: "1.1.0"
+  version: "1.1.1"
 ---
 
 # Development Workflow

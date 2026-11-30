@@ -2,7 +2,7 @@
 name: dev-design-guardrails
 description: Applies language- and framework-independent object-oriented design guardrails before planning, implementing, or reviewing code that changes structure, dependencies, modules, APIs, events, plugins, or behavior.
 metadata:
-  version: "1.0.1"
+  version: "1.0.2"
 ---
 
 # Design Guardrails

@@ -2,7 +2,7 @@
 name: dev-test-engineering
 description: Plan, implement, review, or report risk-proportionate tests for backend, frontend, distributed workflows, and acceptance. Use whenever a task asks for tests, test cases, coverage, regression, integration, contract, E2E, UAT, QA, or validation evidence.
 metadata:
-  version: "1.0.1"
+  version: "1.0.2"
 ---
 
 # Test Engineering

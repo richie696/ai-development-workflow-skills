@@ -8,9 +8,9 @@
 
 | Skill | 版本 | 职责 |
 |---|---:|---|
-| [dev-workflow](dev-workflow/SKILL.md) | 1.1.0 | 产品范围、需求细化、任务总清单与分工索引、Draft/Beta 契约优先、并行交付和文档生命周期 |
-| [dev-design-guardrails](dev-design-guardrails/SKILL.md) | 1.0.1 | 模块职责、数据所有权、依赖方向、插件边界和兼容性 |
-| [dev-test-engineering](dev-test-engineering/SKILL.md) | 1.0.1 | 验收映射、分层测试、回归范围、证据复用和发布门槛 |
+| [dev-workflow](dev-workflow/SKILL.md) | 1.1.1 | 产品范围、需求细化、任务总清单与分工索引、Draft/Beta 契约优先、并行交付和文档生命周期 |
+| [dev-design-guardrails](dev-design-guardrails/SKILL.md) | 1.0.2 | 模块职责、数据所有权、依赖方向、插件边界和兼容性 |
+| [dev-test-engineering](dev-test-engineering/SKILL.md) | 1.0.2 | 验收映射、分层测试、回归范围、证据复用和发布门槛 |
 
 ### 协同方式
 

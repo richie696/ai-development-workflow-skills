@@ -6,6 +6,10 @@ Notable changes to this repository are recorded here.
 
 ## Unreleased
 
+## [1.1.1] - 2026-11-30
+
+- Rewrites all three Skills, their references, and agent-facing metadata in English for global collaboration; increments each Skill's patch version while preserving workflow rules.
+
 ## [1.1.0] - 2026-11-30
 
 - Update `dev-workflow` with a master checklist using stable task IDs and a link-only index for each workstream; check ownership and links before handoff.
