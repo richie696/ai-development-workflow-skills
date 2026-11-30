@@ -1,85 +1,85 @@
-# 纵向切片示例：从愿景到验收与读者文档
+# Vertical Slice Example: From Vision to Acceptance and Reader Documentation
 
-## 场景与状态
+## Scenario and status
 
-以下为虚构的 B 端连锁经营标准产品教学例子。编号、需求、角色、设计均为示例假设，未经客户调研、产品评审、实现或测试；不可移入目标项目当既有事实。不引入 C 端用户、AI 或微服务作为默认条件。
+This is a fictional teaching example for a business-to-business chain-operations product. IDs, requirements, roles, and designs are illustrative assumptions; they have not been validated through customer research, product review, implementation, or testing. Do not treat them as facts about a target project. Consumer users, AI, and microservices are not default assumptions.
 
-示例愿景：让区域经营人员及时发现值得处理的门店异常。不是为某家企业无限定制，也不在首期自动给门店处罚。
+Example vision: help regional operations staff identify store anomalies that warrant attention in time to act. This is not unlimited customization for a particular company, and the first release does not automatically penalize stores.
 
-## 1. 粗需求与问题假设
+## 1. Rough need and problem hypothesis
 
-假设区域经理说：“每天报表太多，看不过来，希望自动告诉我哪里有问题。”这是假设输入，不是实际访谈原话。
+Suppose a regional manager says, “There are too many reports to review every day; I want the system to tell me where something is wrong.” This is a hypothetical input, not an actual interview quote.
 
-拆解：示例角色为区域经理；情境为每天查看所辖门店昨日经营；任务是先确定需要关注的门店，再核对原因。问题假设 P-01：逐店筛查造成漏看或耗时。尚未知发生频率、损失、现有替代办法和是否愿意改流程。
+Breakdown: the example role is a regional manager; the context is reviewing the prior day's operations across assigned stores; the job is to identify stores needing attention, then check why. Problem hypothesis P-01: screening stores one by one causes missed issues or takes too long. Frequency, impact, current alternatives, and willingness to change the workflow are unknown.
 
-验证建议：观察当前筛查过程、核对实际报表与遗漏实例，比较提醒是否改善识别效率；执行待办放中间材料。正式问题记录保留“假设、未验证”，不虚构访谈数量或节省百分比。
+Suggested validation: observe the current screening process and compare actual reports with missed cases; assess whether an alert improves identification efficiency. Put execution tasks in intermediate materials. Keep the formal problem record labeled “hypothesis, unvalidated”; do not invent interview counts or savings percentages.
 
-## 2. 候选方案与优先级判断
+## 2. Candidate approaches and prioritization
 
-示例目标：减少筛查负担且不掩盖数据不完整。候选方案：改进筛选报表、固定规则异常摘要、直接自动处置。固定规则摘要是本例拟议首期选择：比自动处置风险低，较容易让用户核对依据；不是实际技术成本结论。
+Example goal: reduce screening effort without hiding incomplete data. Candidate approaches: improve report filters, summarize rule-based anomalies, or take action automatically. A rule-based summary is the proposed first-release choice in this example: it is lower risk than automated action and easier for users to verify. This is not an actual engineering-cost conclusion.
 
-示例假设收益较高但关键依赖未核实：经营数据完整性、可解释阈值与门店授权范围。没有覆盖人数或工程估算，不计算假 RICE 分数。先检查数据和权限可得性；自动处置列远期候选，不承诺二期发布日期。
+The example assumes high potential value, but key dependencies are unverified: completeness of operational data, explainable thresholds, and store authorization scope. There is no audience coverage or engineering estimate, so do not calculate a fictitious RICE score. First check data and permission availability. List automatic action as a future candidate; do not promise a second-release date.
 
-## 3. 能力、功能与用例层次
+## 3. Capability, feature, and use-case levels
 
 ```text
-产品全景：经营异常识别与处理辅助（示例目标）
-  功能域：异常发现
-    F-01：昨日门店异常摘要（拟议首期）
-      U-01：区域经理查看授权门店的昨日摘要
-      U-02：查看触发条件及数据状态
-      规则：权限边界、统计完整性、可解释触发条件
-  功能域：处理跟踪（未来候选，本切片不实施）
+Product landscape: operational anomaly detection and assistance (target example)
+  Feature area: anomaly discovery
+    F-01: prior-day store anomaly summary (proposed first release)
+      U-01: regional manager views yesterday's summary for authorized stores
+      U-02: manager inspects trigger conditions and data status
+      Rules: authorization boundary, statistics completeness, explainable triggers
+  Feature area: action tracking (future candidate, not implemented in this slice)
 ```
 
-拟议支撑能力：数据读取/完整性判定、规则计算、权限过滤、结果展示。规则计算也可能支持未来功能，但不因此提前设计通用编排平台。拟议模块共享关系需要目标项目代码核实，不从名称断言现成。
+Proposed supporting capabilities: data retrieval/completeness checks, rule evaluation, permission filtering, and result display. Rule evaluation may support future features, but that does not justify prematurely designing a generic orchestration platform. Verify any proposed module sharing against the target project's code; do not infer existing capabilities from names.
 
-F-01 边界：呈现异常及依据，不判断责任、不发送外部通知、不自动修改经营数据。摘要→条件详情是本轮完整用户路径，不把“实现一个调度器”当功能交付。
+F-01 boundary: present anomalies and their evidence. Do not assign blame, send external notifications, or change operational data automatically. Summary → condition details is the complete user path for this slice; “implement a scheduler” is not a feature deliverable.
 
-## 4. 需求、AC 与设计连接
+## 4. Connecting requirements, acceptance criteria, and design
 
-下列全是待评审的示例需求，不代表合理阈值已验证：
+Everything below is an example awaiting review; it does not mean the thresholds are validated or reasonable.
 
-| 需求 | 行为与边界 | 验收条件（预期，未执行） | 拟议设计 |
+| Requirement | Behavior and boundary | Acceptance criterion (expected, not executed) | Proposed design |
 |---|---|---|---|
-| R-01 | 显示授权门店中满足已配置规则的昨日数据 | A-01：Given 授权范围与完整统计；When 查看摘要；Then 只显示范围内匹配结果及触发依据 | D-01：权限过滤、规则判定、摘要投影 |
-| R-02 | 不完整统计不能当“无异常” | A-02：Given 门店统计缺失；When 查看；Then 显示数据不完整，不输出正常经营结论 | D-01 数据状态；D-02 来源完整性检查 |
-| R-03 | 详情不泄露未授权门店信息 | A-03：Given 门店不在授权范围；When 直接请求详情；Then 拒绝访问且不返回经营数值 | D-01 与 D-03 详情鉴权 |
+| R-01 | Show prior-day data matching configured rules for authorized stores. | A-01: Given the authorized scope and complete statistics, when the user views the summary, then show only in-scope matches and their trigger evidence. | D-01: permission filtering, rule evaluation, and summary projection. |
+| R-02 | Do not treat incomplete statistics as “no anomaly.” | A-02: Given missing store statistics, when the user views the summary, then show incomplete data and make no normal-operations claim. | D-01 data status; D-02 source-completeness check. |
+| R-03 | Details must not expose unauthorized store information. | A-03: Given a store outside the authorized scope, when the user requests its details directly, then deny access and return no operational values. | D-01 and D-03 detail authorization. |
 
-待定：昨日按哪个时区、延迟多久算不完整、授权变更生效方式、规则阈值及性能目标。在正式需求对应处标“待确认及影响”，确认/调研待办单列中间材料。不能在程序里自行选择后称产品已确定。
+Open questions: which time zone defines “yesterday,” how much delay makes data incomplete, when permission changes take effect, rule thresholds, and performance targets. Mark each question and its impact at the relevant formal requirement, and track research/confirmation tasks separately in intermediate materials. Do not select a value in code and present it as a product decision.
 
-架构先解释用户、产品边界与外部经营数据依赖，再解释现有部署单元职责。D-01 可与 D-03 位于同一服务或不同模块，尚未决定；无需每个功能一服务。若项目已有身份/数据协议，引用主管定义，不创建第二份通信 Schema。
+Architecture first explains users, product boundaries, and external operational-data dependencies, then responsibilities of existing deployment units. D-01 and D-03 may live in one service or separate modules; this is undecided. Do not require one service per feature. If the project already has identity or data protocols, reference their authoritative definitions instead of creating a second communication schema.
 
-## 5. 分层测试与多对多追踪
+## 5. Layered tests and many-to-many traceability
 
-| 用例 | 关联 | 层级/操作与预期 | 实际结果 |
+| Test | Related requirements | Layer/action and expected result | Actual result |
 |---|---|---|---|
-| T-01 | R-01/A-01、R-03/A-03 | 规则/权限边界：授权变化、匹配与未匹配输入，断言可见结果集合 | 未实现、未执行 |
-| T-02 | R-01/A-01、R-02/A-02 | 集成：接入数据和授权，完整记录可判定，缺失记录显示数据状态 | 未实现、未执行 |
-| T-03 | R-03/A-03 | API 负向：直接请求未授权详情，拒绝且不返回经营数据 | 未实现、未执行 |
-| T-04 | R-01～03 | 用户路径：进入摘要、核对条件、尝试越权详情；观察结果与限制 | 未实现、未执行 |
+| T-01 | R-01/A-01, R-03/A-03 | Rule/permission boundary: vary authorization, matching and non-matching inputs; assert the visible result set. | Not implemented or run. |
+| T-02 | R-01/A-01, R-02/A-02 | Integration: connect data and authorization; complete records are evaluated, and missing records show data status. | Not implemented or run. |
+| T-03 | R-03/A-03 | Negative API path: request unauthorized details directly; deny access and return no operational data. | Not implemented or run. |
+| T-04 | R-01–R-03 | User path: open the summary, inspect conditions, and attempt to access unauthorized details; observe outcomes and limits. | Not implemented or run. |
 
-D-01 支撑多个需求；R-03 由规则与接口/用户路径多层覆盖。这是设计的关联，不是执行证据。将来运行时另记制品/配置/协议版本、环境、日期、结果和证据，不在“预期”栏填“通过”。
+D-01 supports several requirements. R-03 is covered at multiple layers by rules, interfaces, and the user path. These are design relationships, not execution evidence. If executed later, record artifact/configuration/protocol versions, environment, date, result, and evidence separately; do not put “passed” in the expected-result column.
 
-软件正确性与价值分开：上述测试不能证明节省时间。拟议价值验证比较使用前后的筛查耗时与遗漏、同口径样本及窗口；基线、目标与样本尚未确定，不能对外宣传“提效 80%”。
+Software correctness and value are separate. These tests cannot prove time savings. A proposed value check would compare screening time and missed cases before and after, using consistent samples and a defined measurement window. The baseline, target, and sample are unknown; do not advertise “80% more efficient.”
 
-## 6. 同一功能的不同读者正文
+## 6. Different reader content for the same feature
 
-- 客户：拟议功能将帮助发现需要关注的门店，并解释触发依据；依赖数据质量，不自动判责。当前仍是规划，不能写“已支持”。
-- 产品：为什么选固定规则摘要，角色/问题/证据、当前范围与不做事项；完整功能详述主管产品事实。
-- 研发：从产品地图进入 F-01，再看 R-01～03、拟议 D-01～03、既有契约及 T-01～04；不要求先读遍所有文档类型。
-- 使用者：功能实际交付后，指南说明入口、如何查看数据状态、核对依据和处理权限问题；不从草案生成“当前可操作”指南。
-- 运维：依赖数据/授权服务、如何辨别数据陈旧与真正无异常、配置生效、版本升级与恢复。现阶段只有设计建议，没有运行或恢复演练证据。
+- **Customer:** The proposed feature helps identify stores needing attention and explains the trigger evidence. It depends on data quality and does not assign blame automatically. It is still planned; do not say “available.”
+- **Product:** Explain why a rule-based summary was selected, the roles/problem/evidence, the current scope, and non-goals. The formal feature detail remains the authority for product facts.
+- **Engineering:** Navigate from the product map to F-01, then R-01–R-03, proposed D-01–D-03, existing contracts, and T-01–T-04. Readers do not need to read every document type first.
+- **User:** After actual delivery, explain where to enter, how to inspect data status and trigger evidence, and how to handle permission issues. Do not derive a “currently available” guide from a draft.
+- **Operations:** Explain dependencies on data/authorization services, how to distinguish stale data from no anomaly, configuration activation, version upgrades, and recovery. At this stage, these are design suggestions only; there is no runtime or recovery-exercise evidence.
 
-客户 PPT 从正式产品详述抽取，保留规划状态及限制。客户不需要也不应访问内部调研个人信息、架构细节或中间推进清单。
+Derive customer presentations from formal product details, preserving planned status and limits. Customers do not need, and should not receive, internal personal research data, architecture details, or intermediate task lists.
 
-## 7. 推进材料与正式闭环
+## 7. Execution materials and formal closeout
 
-若用户授权建立任务文档，置于 `docs-intermediate/`，开头“完成状态：未全部完成”，示例任务：
+If the user authorizes task documentation, place it under `docs-intermediate/`, start with “Completion status: not all work complete,” and use tasks such as:
 
-- [ ] 验证 P-01 及数据/权限关键假设，结论回写正式问题与功能来源。
-- [ ] 确认 F-01 范围和 R-01～03 关键规则，回写正式需求与设计。
-- [ ] 实施并执行风险相关测试，保留实际证据。
-- [ ] 核对版本交付范围，更新产品/客户/使用/运维正式材料。
+- [ ] Validate P-01 and key data/permission assumptions; update the authoritative problem and feature sources with conclusions.
+- [ ] Confirm F-01 scope and key R-01–R-03 rules; update formal requirements and design.
+- [ ] Implement and run risk-relevant tests; retain actual evidence.
+- [ ] Check release scope; update formal product, customer, user, and operations materials.
 
-本例没有完成任何实际任务，不能勾选。实际落地全部闭环后才改“已全部完成”。按照[文档治理](document-system.md#三类目录写入归属与版本清理)回写、核对并清理；正式正文不得指回该任务文档。长期能力目录、需求和可复用测试规范不因任务文档删除而失去定义。
+No task in this example has been completed, so none may be checked off. Change the status to “All work complete” only after actual closeout. Follow [documentation governance](document-system.md#three-directory-types-ownership-and-version-cleanup) to update sources, verify them, and clean up. Formal documents must not point back to the task record. Long-term capability maps, requirements, and reusable test guidance must remain valid after the task document is removed.

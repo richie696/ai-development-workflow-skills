@@ -1,96 +1,96 @@
-# 多读者文档与材料治理
+# Multi-Audience Documentation and Material Governance
 
-## 多套表达与唯一事实来源
+## Multiple perspectives, one source of truth
 
-按阅读目标组织正文，不仅增加角色入口，也不简单做全文缩写。
+Organize documents around reader goals. Adding audience entry points is not enough, and merely shortening the same article does not create distinct documentation.
 
-| 套件 | 读者问题 | 内容 | 权威来源边界 |
+| Suite | Reader's question | Content | Boundary of authority |
 |---|---|---|---|
-| 客户介绍 | 有哪些功能，解决什么问题，适不适合我？ | 场景、功能、价值、条件与限制 | 不自行定义功能规则，不包含未经验证的实现/收益承诺 |
-| 使用指南 | 怎样完成业务任务，失败怎样处理？ | 上手、操作、权限、示例、常见问题 | 对照实际版本与主管规则，不以 UI 设计代替指南 |
-| 产品详述 | 谁有什么需求，为什么选择这些功能？ | 首先给出项目功能清单与用户痛点/解决方式/用户结果映射，再展开愿景、定位、能力组合、需求、业务范围和竞争定位 | 产品事实汇总；具体规则仍由所属功能需求主管 |
-| 研发套件 | 从全貌到每个功能，如何理解和实现？ | 总体架构、功能层次、需求、方案、细设、协议、数据、UI、测试 | 各类定义分别只有一个主管主文档 |
-| 运维手册 | 如何部署、运行、升级、排障及恢复？ | 总体拓扑、前置条件、配置、操作流程、告警、恢复 | 可执行操作的主管来源；设计目标与已演练结果分开 |
+| Customer introduction | What features exist, what problems do they solve, and is the product a fit for me? | Scenarios, features, value, conditions, and limits. | Does not define feature rules or make unverified implementation/value claims. |
+| User guide | How do I complete a business task, and what do I do when it fails? | Onboarding, operations, permissions, examples, and FAQs. | Follows the actual release and authoritative rules; a UI design is not a user guide. |
+| Product detail | Who has which needs, and why were these features selected? | First show the project feature inventory mapping user problems to solutions and outcomes, then expand on vision, positioning, capability composition, requirements, business scope, and competitive positioning. | Summarizes product facts; detailed rules remain owned by their feature requirements. |
+| Engineering suite | How is the product understood and implemented from the whole system down to each feature? | Overall architecture, feature hierarchy, requirements, solution, detailed design, protocols, data, UI, and testing. | Each definition type has exactly one authoritative document. |
+| Operations manual | How do I deploy, operate, upgrade, troubleshoot, and recover the system? | Overall topology, prerequisites, configuration, procedures, alerts, and recovery. | Authoritative source for executable operations; distinguish design goals from exercises actually completed. |
 
-以统一功能身份和版本关联这些套件；同一事实可以面向读者解释或摘要，但不能产生不同定义。摘要注明适用版本并链接正式主管来源；对外材料只链接该读者有权访问的正式来源，不能暴露内部链接、敏感架构或凭据。需要独立交付时摘要必须自洽，不强迫客户阅读内部技术文档。
+Connect these suites through stable feature identities and versions. A fact may be explained or summarized for different readers, but must not acquire conflicting definitions. Summaries state applicable versions and link to the authoritative source. External materials link only to sources the reader may access; do not expose internal links, sensitive architecture, or credentials. If a summary is delivered independently, it must be self-contained and must not force customers to read internal engineering documents.
 
-建立产品文档的首个产物为功能清单与痛点映射，复用现有主管来源而非创建竞争副本；它属于正式产品详述，不是推进任务清单。客户由此理解功能与价值，产品由此判断需求与取舍，研发由此进入逐层细化。先呈现功能全景不取消愿景在产品决策中的上游作用。
+The first product-document deliverable is the feature inventory and user-problem map. Reuse existing authoritative sources instead of creating a competing copy. The inventory is part of formal product detail, not an execution checklist. It helps customers understand features and value, product teams assess needs and tradeoffs, and engineering refine the work progressively. Presenting the whole feature landscape first does not remove vision's upstream role in product decisions.
 
-PPT 依据受众从产品功能详述、场景及可信证据裁剪，保留功能状态和限制，不成为另一份产品事实来源。未请求制作 PPT 时只建立素材关系，不创建演示文稿。
+Create presentations by tailoring formal product detail, scenarios, and credible evidence to the audience. Preserve feature status and limits. A presentation is not another source of product facts. If no presentation was requested, establish only the content relationship; do not create a slide deck.
 
-## 阅读目的与写作类型
+## Reader goals and writing types
 
-在读者套件内部借鉴 Diátaxis 的写作区分，避免让一篇文章同时承担学习、执行、查询和解释：
+Within each reader suite, use the Diátaxis writing distinctions to avoid making one article serve learning, execution, lookup, and explanation at once:
 
-- 教程：让新人完成一个受控的学习例子，说明起点、步骤与可观察成功结果。
-- 任务指南：解决一个具体业务/运维问题，先写适用条件，再写步骤、失败处理及结果验证。
-- 查询参考：稳定描述功能规则、接口、配置及限制，完整但不夹杂执行进度。
-- 原理解释：说明概念、关系和取舍，帮助建立大局观，不假装能替代操作流程。
+- **Tutorial:** Guide a newcomer through a controlled learning example, including the starting point, steps, and observable success.
+- **How-to guide:** Solve a specific business or operations problem. State applicability first, then steps, failure handling, and result verification.
+- **Reference:** Describe stable feature rules, interfaces, configuration, and limits completely, without execution progress.
+- **Explanation:** Describe concepts, relationships, and tradeoffs to build a mental model; do not pretend to replace procedures.
 
-这是正文目的，不是新的四套读者体系或强制目录。客户介绍与产品定义按实际用途写，不硬塞进技术参考；需求、设计、协议与测试等主管来源仍按项目分层维护。混合巨文档按阅读任务拆解并保留必要链接，不为分类而复制正文。
+These are writing purposes, not four new audience suites or a mandatory directory structure. Write customer introductions and product definitions for their actual use; do not force them into technical references. Maintain authoritative requirements, design, protocols, and tests at their existing project layers. Split a mixed mega-document around reader tasks and preserve necessary links; do not copy content just to classify it.
 
-每篇开头说明谁读、适用版本/状态、先要理解什么、读完能做/理解什么。功能详情提供上层位置、边界、主管来源与必要下一步；用户无需按目录编号顺读全仓。语言可按读者解释概念，不能改业务规则含义。
+At the start of each document, state its audience, applicable version/status, what readers should understand beforehand, and what they will be able to do or understand afterward. Feature details show their parent context, boundaries, authoritative source, and necessary next steps. Readers should not have to follow directory numbering to read the entire repository. Explain concepts in audience-appropriate language without changing business-rule meaning.
 
-## 目录与阅读路径
+## Directory structure and reading paths
 
-先适配现有体系，不默认迁移。具备研发分层的仓库可保留既有 01～08，增加客户、使用、产品与总体入口；不为运维或接口另建竞争的正文副本。以下仅是候选，不是所有项目的固定目录要求：
+Adapt the existing system first; do not migrate by default. A repository with an engineering hierarchy may retain its existing 01–08 structure and add customer, user, product, and overall entry points. Do not create competing copies of operations or interfaces. The following is a candidate structure, not a fixed requirement for every project:
 
 ```text
-正式文档根目录/
-  首页                         # 按读者、功能和场景入口
-  overview/                    # 总体概念、全景和边界
-  customer/                    # 客户介绍
-  guides/                      # 用户与业务管理员指南
-  product/                     # 愿景、定位、能力目录、功能详述
-  protocol/                    # 如已有，整套版本化通信规范
-  现有需求、设计、契约、数据、UI、测试与运维分层/
-  决策记录/
-docs-intermediate/             # 过程材料，不进入正式首页
+formal-docs-root/
+  index                         # entry points by reader, feature, and scenario
+  overview/                     # concepts, landscape, boundaries
+  customer/                     # customer introductions
+  guides/                       # user and business-administrator guides
+  product/                      # vision, positioning, capability catalog, feature detail
+  protocol/                     # complete versioned communication specs, if present
+  existing requirements, design, contracts, data, UI, test, and operations layers/
+  decision-records/
+docs-intermediate/              # process materials, not linked from the formal home page
 ```
 
-研发默认阅读路线应为“产品全景 → 功能域与关系 → 指定功能 → 需求/设计/契约 → 测试和证据”，不要求按文档类型顺读全仓。每级给出范围、关系、上一级及必要的下一步链接。细化层级是认知关系，不必为每级建立目录或复制正文。
+The default engineering reading path is “product landscape → feature areas and relationships → selected feature → requirements/design/contracts → tests and evidence.” Do not require readers to traverse every document type. Each level states its scope and relationships and links to its parent and necessary next step. Decomposition levels describe conceptual relationships; they do not each require a directory or copied content.
 
-普通客户以任务与价值为入口；产品以角色、需求及功能映射为入口；运维从系统部署全貌进入具体操作。角色、场景、服务名、页面只是不同索引，不是多套竞争的事实正文。
+Customers start with tasks and value; product teams start with roles, needs, and feature mappings; operations starts with the system's deployment landscape and moves into specific procedures. Roles, scenarios, service names, and pages are different indexes, not competing factual sources.
 
-## 三种状态与公开范围
+## Three statuses and disclosure scope
 
-分别记录文档状态（草稿/已评审等）、功能实现状态和验证状态，使用项目已有枚举。没有既有规则时，可用以下语义，不强制英文标签：
+Record document status (such as draft or reviewed), feature implementation status, and verification status separately, using project-defined values. If the project has no existing convention, the following meanings are available; labels may use the project's language:
 
-- 目标/规划：尚未作为当前已具备能力。
-- 部分实现：指出具体已实现和缺失范围。
-- 已实现待验证：有源码/配置/迁移基础，不等于可用。
-- 有范围的已验证：写明版本、环境、场景、日期和证据；不扩展成所有环境生产可用。
+- **Target/planned:** Not yet available as a current capability.
+- **Partially implemented:** State what is implemented and what is missing.
+- **Implemented, verification pending:** Source/configuration/migration exists; availability is not yet proven.
+- **Verified within scope:** State version, environment, scenario, date, and evidence; do not imply availability in every production environment.
 
-产品版本、协议版本与文档修订版本各自维护，不把文档更新时间当成实现版本。市场信息和历史运行结果保留原日期、版本及限制；未来目标没有获得实现证据就不能随文档评审升为已实现。
+Maintain product, protocol, and document-revision versions independently. A document's update date is not an implementation version. Preserve dates, versions, and limits for market information and historical runtime results. Do not upgrade a future goal to implemented during document review without implementation evidence.
 
-历史“规划”或“未实现”声明不能直接证明当前不存在；当前未核查时保留历史声明并标状态未知。对外交付状态还需要确认版本范围，不能仅因找到源码和测试就把能力写成已发布。
+Historical “planned” or “not implemented” statements do not prove that a capability is currently absent. If it has not been checked, preserve the historical statement and mark current status unknown. External delivery status also requires confirmation of release scope; finding source code and tests alone does not establish that a capability shipped.
 
-公开、客户交付、内部、受限是另一条维度，不等同于正文长短或读者角色。内部竞品假设、调研个人信息、商业条款、网络拓扑与运维敏感内容按项目政策管理，不默认公开。
+Public, customer-deliverable, internal, and restricted are a separate dimension, not a consequence of document length or reader role. Manage internal competitor hypotheses, personal research information, commercial terms, network topology, and operations-sensitive material according to project policy; do not assume it is public.
 
-## 三类目录、写入归属与版本清理
+## Three directory types, ownership, and version cleanup
 
-| 默认目录 | 用途 | 写入归属 |
-| --- | --- | --- |
-| `docs/user/` | 面向使用者的最终说明、安装配置、使用、升级和故障处理 | 项目主管独立产出和维护，团队提供经验证的操作步骤、事实和限制 |
-| `docs/engineering/` | 长期维护的蓝图、正式需求、概要与详细设计、契约说明、可复用测试设计和最终验收报告 | 按功能、模块或契约指定负责人。系统蓝图、跨模块契约、索引和最终报告由各自指定的维护人合入 |
-| `docs-intermediate/<版本>/<任务 ID>/` | 讨论稿、接口 Draft、任务过程、联调记录、逐轮日志和临时汇总 | 任务负责人在独立路径写入。共享总表由协调人维护，引用各任务记录 |
+| Default directory | Purpose | Ownership |
+|---|---|---|
+| `docs/user/` | Final user-facing guidance, installation/configuration, usage, upgrades, and troubleshooting. | The project owner creates and maintains it independently; the team contributes verified procedures, facts, and limits. |
+| `docs/engineering/` | Long-lived blueprints, formal requirements, high-level/detailed design, contract descriptions, reusable test designs, and final acceptance reports. | Assign an owner by feature, module, or contract. Designate maintainers for system blueprints, cross-module contracts, indexes, and final reports. |
+| `docs-intermediate/<version>/<task-id>/` | Drafts, interface Drafts, task work, integration records, iteration logs, and temporary summaries. | Task owners write in isolated paths. The coordinator maintains shared master tables that link to task records. |
 
-沿用项目现有目录的等价映射。任务认领记录可写代码与文档路径、共享文件合入人、权威文档或契约及版本。按职责拆文件，每个共享文件有一个维护人，其余协作者提供输入或评审。公共规则由权威来源定义，各模块引用。可执行的 Beta 契约和共享样例放在项目正式代码位置，工程文档引用其路径和版本。
+Use equivalent mappings in an existing project structure. Task assignments may state code/document paths, shared-file integrators, and authoritative documents/contracts and versions. Split files by responsibility; assign one owner per shared file, with other collaborators providing input or review. Define shared rules at their authoritative source and have modules reference them. Put executable Beta contracts and shared examples in formal code locations; engineering documents reference their paths and versions.
 
-版本总表起始标记 `完成状态：未全部完成`，任务使用复选框。交付和证据到位才勾选。范围取消或转移保留决策。所有约定工作完成后标记 `完成状态：已全部完成`。
+Start a release master checklist with `Completion status: not all work complete` and use checkboxes for tasks. Check a task only when its delivery and evidence are available. Preserve decisions when scope is canceled or transferred. Change the status to `Completion status: all work complete` only after all agreed work is finished.
 
-版本收口按以下顺序处理：
+Close out a release in this order:
 
-1. 回写定稿的需求、设计、决策和可复用测试。每个版本保留一份最终验收报告，记录候选提交或制品、环境、断言、结果及限制。
-2. 将报告依赖的必要证据归档到长期位置，或引用有足够保留期和访问权的 CI 记录及制品。逐轮日志等过程材料留在过程目录。
-3. 将该版本过程目录视为已移除，核对用户文档、工程文档及最终报告的链接和证据仍可独立取得。清理按该版本目录整批进行，由项目主管执行或明确授权后执行。
+1. Update finalized requirements, designs, decisions, and reusable tests. Keep one final acceptance report per release with candidate commit or artifact, environment, assertions, results, and limits.
+2. Archive evidence required by the report in a durable location, or reference CI records/artifacts with sufficient retention and access. Keep iteration logs and other process materials in the intermediate directory.
+3. Treat the release's process directory as removed and verify that user documents, engineering documents, the final report, and their links/evidence remain independently accessible. Clean up the whole release directory in one operation, performed by the project owner or with explicit authorization.
 
-## 旧文档迁移与协议保护
+## Legacy-document migration and protocol protection
 
-只获准盘点或建议时，分类并给出落点，不移动文件。实际迁移需按用户授权维护源清单、对应关系、内容核对、引用核对与状态边界；普通混合材料可以拆分正文归属，但不能借机更改产品承诺。
+If authorized only to inventory or recommend, classify materials and propose destinations without moving files. An actual migration requires an authorized source inventory, mapping, content checks, reference checks, and status boundaries. Ordinary mixed material may be split by document ownership, but this does not authorize changes to product commitments.
 
-用户指定的协议/标准套件完整保留入口、版本、Schema/Proto、示例、治理和兼容性定义，不按功能拆散。实际操作前记录内容文件及哈希或等价比较证据；保护资产数量、内容及引用链，非内容生成文件可单独列明但不擅自删除。
+Preserve a user-designated protocol/standards suite in full, including its entry point, versions, schema/protobuf, examples, governance, and compatibility definitions. Before action, record the content files and hashes or equivalent comparison evidence. Preserve asset counts, content, and reference paths. List generated non-content files separately if needed; do not delete them without authorization.
 
-新旧套件不能长期成为两份可独立修改的权威定义。迁移时确认何处主管，入口切换后可将旧位置设为经授权的历史只读或跳转；删除需另行授权。链接修复与内容语义变化分开审查，版本兼容改变不被目录迁移授权涵盖。
+Old and new suites must not remain as independently editable authoritative definitions. Confirm the new owner during migration. After changing entry points, set the old location to read-only historical status or redirect it only if authorized; deletion requires separate authorization. Review link repairs separately from semantic changes. Directory migration does not authorize version-compatibility changes.
 
-有些链接在旧目录已失效，应明确为既有问题，不能把“迁移前后文件一致”说成“所有链接正确”。静态保存/完整性、源码一致性、编译测试、运行/E2E 是不同验证范围。
+Some links may already be broken in the old directory. State this as a pre-existing issue; do not claim that “all links are correct” merely because files are identical before and after migration. Static preservation/integrity, source consistency, compile/test results, and runtime/end-to-end results are different verification scopes.

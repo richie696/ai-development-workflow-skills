@@ -5,7 +5,7 @@ metadata:
   version: "1.0.1"
 ---
 
-# 开发测试规范
+# Test Engineering
 
 Use testing to demonstrate the requested behavior at the boundary where it matters. A passing build, a unit test, a health endpoint, or an open port is not proof of a rendered UI, cross-service protocol, distributed recovery, or real channel outcome.
 
@@ -45,13 +45,13 @@ Before declaring a feature ready, require the gates proportionate to its risk:
 - real integration/channel evidence when the request or product promise depends on it;
 - explicit acceptance of any unavailable external environment, credential, or vendor boundary.
 
-## 分工验证与发布判定
+## Workstream Verification and Release Decisions
 
-版本拆任务时，将关键验收条件映射到可观察断言、验证层、取证负责人和证据位置。按任务推进，并在发布前从版本承诺反查证据，处理无人负责或仍缺结果的断言。
+When breaking a release into tasks, map each key acceptance criterion to observable assertions, verification layers, evidence owners, and evidence locations. Track progress by task. Before release, trace commitments back to evidence and resolve assertions with no owner or missing results.
 
-提供方与消费方共用版本化的成功和关键失败场景。消费方先用样例或替身验证调用和结果处理。提供方用真实实现验证契约。接线负责人验证正式组合选中正确的实现并跑通用户路径。根据实际风险追加权限、重复副作用、事务、异步或兼容性断言，将替身证据与真实实现证据分别记录。
+Providers and consumers share versioned success and key failure scenarios. Consumers first use examples or test doubles to verify calls and result handling. Providers verify the contract against the real implementation. The integration owner verifies that the formal composition selects the correct implementation and completes the user path. Add authorization, duplicate-side-effect, transaction, asynchronous, or compatibility assertions according to actual risk. Record test-double evidence separately from real-implementation evidence.
 
-依照[证据与风险矩阵](references/evidence-and-matrix.md#reuse-and-release-decisions)判断已有证据能否复用以及重跑范围。应通过的关键断言失败、缺失或环境不适用时，保持未通过并阻断发布。保留首次失败与重试原因。支持分段重跑的场景可以沿用有效前置证据，要求连续行为的场景须有一次完整通过。项目现有 CI 和发布要求继续适用。
+Use the [evidence and risk matrix](references/evidence-and-matrix.md#reuse-and-release-decisions) to decide whether existing evidence can be reused and what must be rerun. If a required key assertion fails, is missing, or cannot be checked in the available environment, keep it unpassed and block release. Preserve the initial failure and the reason for each retry. Reuse valid prerequisite evidence when a scenario supports segmented reruns; scenarios that require continuous behavior need one complete passing run. Existing project CI and release requirements still apply.
 
 ## Full-stack conventions
 

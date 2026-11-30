@@ -1,121 +1,121 @@
-# 写作模式与最小记录
+# Artifact Patterns and Minimum Records
 
-这些模式用于按任务选取字段，适配已有模板，不是必须生成的文件集合。只讨论时在对话交付，不因参考存在而自动写文件。
+Choose fields from these patterns based on the task and adapt them to existing templates. They are not a required set of files. For discussion-only work, deliver in the conversation; the presence of a reference does not authorize writing files.
 
-## 首个产品文档产物：项目功能清单与用户痛点映射
+## First product-document deliverable: project feature inventory and user-problem map
 
-建立产品文档时先给出这份正式产品定义，或补齐现有主管文档，而不是先生成研发分层目录和空白模板。先声明产品定位、适用版本、盘点范围及核实程度，再按“产品全景 → 功能域 → 功能”列出范围内全部已知功能；材料不足只能称初版/待核实，不能宣称全量盘点已完成。
+When creating product documentation, first create this formal product definition or complete the existing authoritative source. Do not start by generating an engineering-level directory tree or empty templates. State product positioning, applicable versions, inventory scope, and verification status. Then list all known in-scope features using **product landscape → feature area → feature**. If information is incomplete, call the inventory a draft or mark it for verification; do not claim the complete inventory is finished.
 
-最小表头可采用下式，沿用项目已有功能 ID 和字段，不机械规定文件名：
+Use a minimum table such as the following. Reuse existing feature IDs and fields; file naming is not prescribed.
 
-| 功能身份与所属域 | 产品功能 | 目标用户/场景 | 用户痛点及来源/状态 | 功能的解决方式 | 用户结果/价值 | 边界与限制 | 当前/规划及实现、验证、交付状态 | 证据与正式详情 |
+| Feature identity and area | Product feature | Target user/context | User problem, source, and status | How the feature solves it | User outcome/value | Boundaries and limits | Current/planned; implementation, verification, and delivery status | Evidence and formal details |
 |---|---|---|---|---|---|---|---|---|
 
-每行明确关联功能与痛点，允许一个痛点由多项功能解决、一项功能服务多个痛点。痛点说明现有做法的困难和影响；解决方式写用户可以完成什么；价值写用户结果，未测量收益不能填虚构百分比。已有功能暂缺痛点证据时保留条目并标“待核实”，不要为了完整映射编造客户原话。
+Link every feature to its user problem. A problem may be solved by several features, and a feature may serve several problems. Describe the difficulty and impact of the current approach. State what the user can do in the solution, and describe value as a user outcome; never invent a percentage for an unmeasured benefit. If evidence is missing for an existing feature, retain the entry and mark it “to verify.” Do not invent customer quotations to complete the map.
 
-当前功能、部分实现、状态未知与未来候选分别表达，不把未来功能混成当前已具备。范围包含实际的用户、管理与运行相关功能，不仅列核心演示路径；纯技术模块或底层能力另列支撑能力并关联功能，不夸大成独立客户功能。
+Distinguish current features, partial implementations, unknown status, and future candidates. Include actual user, administrative, and operational features in scope rather than listing only the core demo path. List purely technical modules or lower-level capabilities separately as supporting capabilities and link them to features; do not exaggerate them into independent customer features.
 
-范围完整不等于把所有界面与操作平铺。先按核心用户任务形成主清单，再按目标产品定位区分交互入口、处理机制和支撑功能，说明它们怎样共同形成用户结果。不因某类资料最丰富就默认用它定义产品，也不预设管理任务在所有产品中都只能是支撑。
+Completeness does not mean flattening every screen and operation into one list. Start with core user tasks, then distinguish interaction entry points, processing mechanisms, and supporting features according to product positioning. Explain how they combine into a user outcome. Do not let the richest documentation define the product by default, and do not assume that administrative tasks are supporting in every product.
 
-产品存在多种访问方式或运行条件时，可另设覆盖摘要，与业务功能清单共享正式来源而非复制功能正文；不强制所有产品生成此表：
+If a product has multiple access methods or operating conditions, optionally create a coverage summary that shares the authoritative source rather than copying feature definitions. Not every product needs this table:
 
-| 访问方式/运行条件 | 产品目标范围 | 局部实现状态 | 完整业务路径的可用/验证范围 | 来源、版本与限制 |
+| Access method/operating condition | Product target scope | Partial implementation status | Complete business-path availability/verification scope | Source, version, and limits |
 |---|---|---|---|---|
 
-访问方式名称或部署条件本身不能代替用户价值，目标覆盖也不等于实际支持。逐项解释输入、处理、输出及用户结果，具体机制和效果各有来源与限制；不能用一个环节或场景的证据填满其他范围，也不能用抽象宣传词代替可解释、可核实的能力说明。
+Access-method names and deployment conditions are not user value, and intended coverage is not actual support. Explain inputs, processing, outputs, and user outcomes individually, with sources and limits for each mechanism and result. Do not use evidence for one step or scenario to fill in other scopes, and do not use abstract marketing phrases instead of explainable, verifiable capability statements.
 
-功能详情与需求仍由各自主管来源定义；清单汇总身份、范围和解释，不复制全部业务规则。这份清单应进入正式产品文档并供客户介绍/PPT 按公开权限派生，不引用具体中间计划或任务清单，也不使用任务 checkbox。只有建立/补全文档的执行待办才按中间材料管理。
+Feature details and requirements remain defined by their respective authoritative sources. The inventory summarizes identity, scope, and explanation; it does not copy every business rule. Include it in formal product documentation and derive customer introductions/presentations from it according to disclosure permissions. Do not link to specific intermediate plans or task lists, and do not use task checkboxes in the inventory. Only execution tasks for creating or completing documents belong in intermediate materials.
 
-## 产品愿景与能力蓝图
+## Product vision and capability blueprint
 
-开头说明：面向谁、解决什么长期问题、产品定位、非目标、当前版本与未来目标的区别。
+Start by stating the audience, long-term problem, product positioning, non-goals, and differences between current release and future goals.
 
-正文包含长期结果、关键假设与证据、角色与需求、能力全景和依赖、差异化理由、标准化/配置/扩展边界。未来目标标清状态，不附一次性任务勾选表。竞争主张按来源、日期、版本与限定条件记录。
+Cover long-term outcomes, key assumptions and evidence, roles and needs, the capability landscape and dependencies, reasons for differentiation, and boundaries between standardization, configuration, and extensions. Mark future goals with their status; do not attach one-off task checklists. Record competitive claims with source, date, version, and qualifications.
 
-可选最小问题记录：`问题身份 | 角色/情境/要完成的任务 | 原始观察及来源日期 | 推断 | 影响及反例 | 置信理由 | 已确认/假设状态`。原始客户“要某功能”的表述与实际问题分开；没有资料的字段写未知，不用编造访谈填满。
+Optional minimum problem record: `Problem ID | role/context/job | original observation and source date | inference | impact and counterexample | confidence rationale | confirmed/assumed status`. Separate a customer's original “build this feature” request from the underlying problem. Mark unavailable fields unknown; do not invent interviews to fill them.
 
-可选方案决策记录：`目标结果 | 备选办法 | 支持/反对证据 | 关键失效假设 | 验证结果或尚缺证据 | 选择/不选及代价 | 决定状态`。已确认决定进入正式来源；待确认问题和实验执行计划放中间目录。
+Optional approach decision record: `intended outcome | alternatives | supporting/opposing evidence | key failure assumptions | validation results or missing evidence | choice/rejection and cost | decision status`. Put confirmed decisions in the formal source; keep open questions and experiment plans in intermediate materials.
 
-排序记录按需要使用：`候选功能 | 价值与覆盖范围 | 证据强度 | 投入/维护成本 | 风险 | 依赖 | 排序理由 | 本期/远期状态`。没有可信数字时定性比较，不补造计算值；任务、负责人和排期是另一份中间执行材料。
+Use a prioritization record when needed: `candidate feature | value and coverage | evidence strength | implementation/maintenance cost | risk | dependencies | prioritization rationale | current/future status`. Compare qualitatively when reliable numbers are unavailable. Do not fabricate scores. Tasks, owners, and schedules belong in a separate intermediate execution plan.
 
-## 产品功能详述
+## Product feature detail
 
-每个功能记录：功能身份与所属域、目标角色/客户、问题或需求来源、场景与用户结果、组成能力、适用条件与限制、当前/目标范围、证据状态、正式需求来源。
+For each feature, record its identity and area, target roles/customers, problem or requirement source, context and user outcome, composed capabilities, applicability and limits, current/target scope, evidence status, and authoritative requirements source.
 
-客户介绍从中抽取问题、功能和价值；PPT 从中抽取面向受众的叙事。抽取不增加新事实，也不自动把内部假设改为对外承诺。
+Customer introductions derive problems, features, and value from this source. Presentations derive audience-specific narratives from it. Derivation adds no facts and does not turn internal assumptions into external commitments.
 
-能力记录与功能记录区别：能力写可支撑行为、输入/输出、限制、复用与证据；功能写角色可以完成的用户结果及所组合能力。能力目录不是模块类表，功能清单不是开发 checkbox。
+Distinguish capability records from feature records. A capability describes supported behavior, inputs/outputs, limits, reuse, and evidence. A feature describes a user outcome for a role and the capabilities it combines. A capability catalog is not a class/module list; a feature inventory is not a development checklist.
 
-竞品比较最小字段：`角色/任务 | 比较产品及版本/部署条件 | 官方来源及日期 | 对方资料声明/实测/推断/未知 | 我方范围与证据 | 可主张的差异及限制`。竞争力应说明相同任务下为什么更适合，不以功能计数或未找到对方说明作为优势证据。
+Minimum competitor-comparison fields: `role/task | comparison product and version/deployment conditions | official source and date | vendor claim/measured/inferred/unknown | our scope and evidence | defensible difference and limits`. Explain why the product is better suited to the same task. Feature counts and missing competitor documentation are not evidence of an advantage.
 
-## 具体功能需求
+## Detailed feature requirements
 
-开头说明本功能在产品地图中的位置，负责什么、不负责什么，与谁协作。正文按角色、前置条件、正常/异常/取消流程、业务规则、非功能需求及验收条件展开。
+Open by locating the feature in the product map and stating its responsibilities, non-responsibilities, and collaborators. Cover roles, preconditions, normal/exception/cancellation flows, business rules, non-functional requirements, and acceptance criteria.
 
-验收条件采用可观察表达，例如：在明确权限和输入条件下执行操作，能观察到规定结果与副作用，失败时不会产生禁止的状态。缺少目标值或决策时标记暂定及影响，不伪造评审通过。
+Write acceptance criteria observably. For example, under explicit permission and input conditions, an operation produces the required outcome and side effects; on failure, it does not produce a forbidden state. Mark missing targets or decisions as provisional and state their impact; do not fabricate review approval.
 
-AC 记录：`身份 | 关联用例/需求 | Given 前置 | When 行为/事件 | Then 可观察结果及禁止副作用 | 适用边界`。它定义预期行为，不记录实际通过。合适时附失败例和边界例，不将数据库实现细节当唯一用户结果。
+Acceptance-criteria record: `ID | linked use case/requirement | Given preconditions | When action/event | Then observable outcome and forbidden side effects | applicable boundary`. This defines expected behavior; it does not record an actual pass. Add failure and boundary cases when appropriate. Do not make database implementation details the only user outcome.
 
-产品指标记录：`希望改变的结果 | 指标定义/分母 | 基线及来源 | 目标或待确认 | 窗口与样本范围 | 数据获取办法 | 负责人状态 | 护栏/反向影响`。未测量基线、未确认目标、缺负责人分别标明，指标存在不证明价值达成。
+Product-metric record: `desired outcome | metric definition/denominator | baseline and source | target or pending decision | window and sample scope | data collection method | owner/status | guardrails/counter-effects`. Mark missing measurements, unconfirmed targets, and missing owners separately. A metric's existence does not prove value was achieved.
 
-## 设计与契约
+## Design and contracts
 
-总体方案解释上下文、职责、依赖和取舍；详细设计解释状态、时序、数据拥有权、事务与恢复。接口/事件/协议/数据定义按主管来源引用，不复制竞争规则。
+Explain context, responsibilities, dependencies, and tradeoffs in the high-level solution. Explain state, timing, data ownership, transactions, and recovery in detailed design. Reference the authoritative interface/event/protocol/data definition instead of copying competing rules.
 
-每个设计要素说明关联需求或明确的技术约束。必要的内部基础设施设计不强行包装成客户功能，但应说明支持的产品/非功能目标及理由。
+Link each design element to a requirement or explicit technical constraint. Do not force necessary internal infrastructure into a customer feature; state the product or non-functional goal it supports and why.
 
-交接自检：第三位执行者能否知道正式规则/契约在哪里、可改范围与保护资产、成功和失败怎样判定、未知关键选择由谁决定。只有需要异步执行交接时才记录执行范围和检查步骤于中间材料，不将这套字段强加到所有正式 PRD。
+Handoff review: can a third person find the formal rules/contracts, permitted change scope and protected assets, success/failure criteria, and the owner of unresolved key choices? Record execution scope and check steps in intermediate material only when an asynchronous handoff is needed. Do not impose these fields on every formal PRD.
 
-## 测试用例
+## Test cases
 
-最小字段：用例 ID、关联需求/AC、测试层级、前置条件、输入和操作、预期断言、依赖环境。需要时增加清理和副作用检查。
+Minimum fields: test ID, linked requirement/acceptance criterion, test layer, preconditions, inputs and actions, expected assertions, and dependency environment. Add cleanup and side-effect checks when needed.
 
-运行结果独立记录：实际版本/提交、环境、日期、结果、证据位置及未覆盖范围。预期结果不能填进实际结果列冒充通过。
+Record execution separately: actual version/commit, environment, date, result, evidence location, and untested scope. Never put the expected result in the actual-result column as if the test passed.
 
-有 AI 行为时另定义风险切片、样本来源/选取、期望行为与判分方式、拒答/澄清边界、组件层及完整路径的证据。不设虚构成功率；阈值、样本和实际测量缺哪项就标哪项。没有 AI 行为不加这部分。
+For AI behavior, separately define risk slices, sample sources/selection, expected behavior and scoring, refusal/clarification boundaries, and evidence at component and full-path levels. Do not invent success rates; mark missing thresholds, samples, and actual measurements. Omit this section when there is no AI behavior.
 
-## 最小追踪关系示例
+## Minimum traceability example
 
-以下是虚构的知识导入例子，不代表任何实际产品实现：
+This fictional knowledge-import example does not represent an actual product implementation:
 
-| 需求 | 所属功能与问题 | 设计/契约 | 测试关系 | 实际证据 |
+| Requirement | Feature and problem | Design/contract | Test relationship | Actual evidence |
 |---|---|---|---|---|
-| REQ-IMPORT-01：授权用户可导入资料并看到处理结果 | FEAT-IMPORT；资料难以被查询使用 | DES-IMPORT；指定版本导入接口 | TC-IMPORT-OK，TC-IMPORT-DENIED | 未执行 |
-| REQ-IMPORT-02：重试不得产生重复有效记录 | 同一功能；失败重试造成重复 | 幂等规则及状态设计 | TC-IMPORT-RETRY；功能集成 | 未执行 |
+| REQ-IMPORT-01: Authorized users can import material and see the processing result. | FEAT-IMPORT; material is hard to search and use. | DES-IMPORT; versioned import interface. | TC-IMPORT-OK, TC-IMPORT-DENIED. | Not run. |
+| REQ-IMPORT-02: Retrying must not create duplicate valid records. | Same feature; a failed retry creates duplicates. | Idempotency rules and state design. | TC-IMPORT-RETRY; feature integration. | Not run. |
 
-一个端到端用例可以覆盖导入、检索、回答多个功能；一个权限规则也可能由多层测试共同验证。关系允许多对多，不将表中每一格都新建一个文件。
+One end-to-end test may cover import, retrieval, and answering across several features. A permission rule may be verified by tests at several layers. Relationships may be many-to-many; do not create a new file for every table cell.
 
-## 中间任务材料
+## Intermediate work materials
 
-版本开发清单的认领字段与验收分工见[任务分解与交付](task-delivery.md)。版本总表开头记录本轮实际采用的 Skill 版本，从各自 `SKILL.md` 的 `metadata.version` 读取。各任务引用总表中的版本组合。若期间升级，记录新旧组合、适用范围和需要同步的任务。
+For assignment and acceptance fields in release-development checklists, see [task breakdown and delivery](task-delivery.md). At the top of the release master checklist, record the Skill versions actually used, read from each `SKILL.md` `metadata.version`. Tasks reference this combination. If a Skill is upgraded during the release, record the old and new combinations, applicability, and tasks that need synchronization.
 
 ```markdown
-# 版本任务总清单
+# Release Task Master Checklist
 
-> 完成状态：未全部完成
-> 文档性质：中间执行材料，不进入正式文档或正式总览
-> 本轮范围：明确包含与不包含的工作
-> 采用的 Skill 版本：dev-workflow@<实际版本> / dev-design-guardrails@<实际版本> / dev-test-engineering@<实际版本>
-> 清理方式：回写正式结论并核对引用后，按授权移除该版本过程目录
+> Completion status: not all work complete
+> Document type: intermediate execution material; not part of formal documentation or the formal overview
+> Scope for this cycle: work explicitly included and excluded
+> Skill versions used: dev-workflow@<actual-version> / dev-design-guardrails@<actual-version> / dev-test-engineering@<actual-version>
+> Cleanup: update formal conclusions and verify references, then remove this release's process directory when authorized
 
-分工入口：[导出模块](分工/导出模块.md)
+Workstream index: [Export module](workstreams/export.md)
 
 <a name="task-t01"></a>
 
-- [ ] **T01 导出查询结果**
-  - 负责人及写入范围：导出模块负责人，`src/export/`、`tests/export/`。
-  - 开工依赖：查询契约 Beta。验收依赖：同版本查询样例。
-  - 交付与验收：导出入口生成含全部匹配行的文件。模块负责人比对样例并在此链接验证结果。
+- [ ] **T01 Export query results**
+  - Owner and write scope: export-module owner, `src/export/`, `tests/export/`.
+  - Start dependency: query contract Beta. Acceptance dependency: query example for the same version.
+  - Deliverable and acceptance: the export entry point creates a file containing all matching rows. The module owner compares it with the example and links the verification result here.
 ```
 
-假定上例保存为 `任务总清单.md`，对应的 `分工/导出模块.md` 全文示例如下：
+Assuming the example is saved as `task-master-checklist.md`, the corresponding `workstreams/export.md` index contains:
 
 ```markdown
-# 导出模块
+# Export Module
 
-[返回版本任务总清单](../任务总清单.md)
+[Return to the release task master checklist](../task-master-checklist.md)
 
-- [T01 导出查询结果](../任务总清单.md#task-t01)
+- [T01 Export query results](../task-master-checklist.md#task-t01)
 ```
 
-每项可以链接正式成果和证据，方向不能反过来。工作结束时仅根据真实闭环标记，不将模板示例的任务状态带入实际报告。
+Link each task to its formal result and evidence; do not make the formal source point back to the task list. At the end, mark work complete only when it has actually closed. Do not carry the example's task status into a real report.

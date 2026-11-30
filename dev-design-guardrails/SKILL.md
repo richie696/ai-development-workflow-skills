@@ -5,104 +5,104 @@ metadata:
   version: "1.0.1"
 ---
 
-# 开发设计规范
+# Design Guardrails
 
-把设计判断置于编码之前。此 Skill 适用于所有面向对象语言；它约束设计和依赖方向，不强制某一种框架、命名或目录结构。
+Make design decisions before coding. This Skill applies to object-oriented languages and governs design and dependency direction; it does not mandate a particular framework, naming scheme, or directory structure.
 
-本 Skill 为 `$dev-workflow` 提供模块设计、契约定稿和插件装配规则，也可独立用于设计与接口评审。
+This Skill provides module-design, contract-finalization, and plugin-assembly rules for `$dev-workflow`. It can also be used independently for design and interface reviews.
 
-## 工作方式
+## Working method
 
-在修改代码前，先用简短、明确的语言确认：
+Before changing code, briefly and clearly establish:
 
-1. 业务能力及其唯一职责是什么；它属于哪个业务边界/插件。
-2. 谁拥有数据、规则、事务和对外契约；哪些部分是可选或可替换的。
-3. 此协作是需要同步结果的能力请求，还是已发生事实的独立响应。
-4. 对已有成熟能力的扩展路径；避免修改稳定核心的理由。
-5. 是否已有稳定抽象、共享库或成熟能力可复用；复用前核对其真实契约与行为，不按名称或文档标题想当然推断。
+1. What business capability has one clear responsibility, and which business boundary or plugin owns it?
+2. Who owns the data, rules, transactions, and external contract? Which parts are optional or replaceable?
+3. Is the collaboration a capability request that needs a synchronous result, or an independent response to a fact that has already occurred?
+4. How should an established capability be extended, and why should the stable core remain unchanged?
+5. Is there a stable abstraction, shared library, or established capability to reuse? Before reusing it, verify its actual contract and behavior; do not infer them from its name or documentation title.
 
-简单 CRUD 允许采用轻量 MVC；复杂规则、跨边界协作、可替换技术或可选功能才引入 Port、SPI、事件、领域模型等结构。禁止为了“看起来高级”而过度抽象。
+Lightweight MVC is appropriate for simple CRUD. Introduce Ports, SPIs, events, domain models, or similar structures only for complex rules, cross-boundary collaboration, replaceable technology, or optional capabilities. Do not over-abstract to make a design look sophisticated.
 
-## 需求明确后的设计模式门禁（强制）
+## Required design-pattern gate after requirements are clear
 
-编码前先检查本次改动是否沿用已确认的设计模式、模块边界和依赖方向。沿用既有决定时，记录出处和适用范围，由提供方与消费方评审本次接口行为。该决定供相关实现卡共用。
+Before coding, check whether the change follows confirmed design patterns, module boundaries, and dependency directions. When reusing an existing decision, record its source and scope; have providers and consumers review the interface behavior for this change. The decision should be shared by the related implementation tasks.
 
-需要为本次改动引入新设计模式，或改变模块之间的关键依赖方向时，以该设计决定为单位执行确认：
+If the change introduces a new design pattern or changes a key dependency direction between modules, confirm that design decision as a unit:
 
-1. 阅读 [23 种设计模式决策表](references/gof-patterns.md)，结合需求与详设评估变化维度、对象创建、外部边界、协作、生命周期和状态。只记录与本次问题相关的候选及取舍。
-2. 编码前向用户说明候选方案、依赖变化及验证办法。已有用户确认时引用该决定。尚未确认时，受此决定约束的实现等待确认，独立任务可以继续。
-3. 将确认的决定、适用范围和验证办法写入详设。只有决定的前提、适用范围或关键依赖再次发生实质变化时，才对变化部分重新确认。用户否决的模式不得以其他名字引入。
+1. Read the [23-pattern decision guide](references/gof-patterns.md). Evaluate the requirements and detailed design across change dimensions, object creation, external boundaries, collaboration, lifecycle, and state. Record only candidates and tradeoffs relevant to the problem.
+2. Before coding, explain the candidate, dependency changes, and verification approach to the user. Reference an existing approval if the user has already confirmed it. Until confirmed, implementation governed by this decision waits; independent tasks may continue.
+3. Record the confirmed decision, scope, and verification approach in the detailed design. Reconfirm only if an assumption, scope, or key dependency materially changes. Do not reintroduce a pattern rejected by the user under another name.
 
-模式候选说明至少包含：
+At minimum, explain each candidate pattern using:
 
 ```text
-- 需求中的具体位置：哪个用例、模块、插件或协作点
-- 候选模式：名称，以及为什么是它而不是相近模式
-- 当前会发生的问题：耦合、变化、状态、创建、流程或性能问题
-- 设计：稳定契约、对象/事件/插件边界和依赖方向
-- 收益：能避免哪些修改、支持哪些扩展或物理裁剪
-- 误用防护：前提、代价、不会解决什么、替代方案为何不选
-- 验证：契约、状态迁移、事件投递、兼容或集成测试要求
+- Requirement location: the use case, module, plugin, or collaboration point
+- Candidate pattern: its name and why it fits better than a nearby alternative
+- Current problem: coupling, change, state, creation, workflow, or performance concerns
+- Design: stable contract, object/event/plugin boundaries, and dependency direction
+- Benefits: changes avoided and extensions or physical exclusions enabled
+- Misuse safeguards: prerequisites, costs, non-goals, and why alternatives were not chosen
+- Verification: contract, state-transition, event-delivery, compatibility, or integration tests
 ```
 
-此门禁不替代 SOLID、最少知识或既有能力复用检查；所有模式实现仍须满足下列一级原则。
+This gate does not replace SOLID, least knowledge, or reuse checks. Every pattern implementation must still follow the principles below.
 
-## 一级不可违反原则
+## First-order principles
 
-### 1. 单一职责（SRP）
+### 1. Single Responsibility Principle (SRP)
 
-模块、插件、类、方法各自只有一个主要变化原因。按完整业务能力做纵向隔离；不要为了方便调用而穿透另一个业务边界的内部。
+Each module, plugin, class, and method should have one primary reason to change. Isolate complete business capabilities vertically. Do not reach through another business boundary into its internals for convenience.
 
-- Controller/接口适配层只承担协议映射、输入校验、鉴权上下文和响应映射。
-- Application/Use Case 负责用例编排和事务边界。
-- 领域对象、策略或纯函数负责业务规则。
-- Adapter/Infrastructure 负责数据库、网络、消息、缓存、文件和第三方 SDK。
-- 当一个类同时承担编排、规则、持久化、远程调用、事件投递或配置决策时，先拆职责再扩充功能。
+- Controllers and interface adapters handle protocol mapping, input validation, authorization context, and response mapping only.
+- Application/use-case layers orchestrate use cases and define transaction boundaries.
+- Domain objects, policies, and pure functions implement business rules.
+- Adapters/infrastructure handle databases, networks, messages, caches, files, and third-party SDKs.
+- If a class combines orchestration, rules, persistence, remote calls, event delivery, or configuration decisions, separate responsibilities before adding more behavior.
 
-### 2. 开闭原则（OCP）
+### 2. Open/Closed Principle (OCP)
 
-成熟业务能力的对外契约保持稳定；新增厂商、渠道、版本、套餐或产品能力，应新增实现或插件，而不是把条件分支加入核心。
+Keep the external contracts of established business capabilities stable. Add a new implementation or plugin for a new vendor, channel, version, plan, or product capability instead of adding conditional branches to the core.
 
-- 面向稳定、具有业务语义的抽象编程，禁止调用方依赖具体实现。
-- 不为单次、纯内部、没有替换价值的逻辑虚构接口。
-- `IThingService`、`BaseManager<T>` 等没有清晰消费者语义的伪抽象不是合格接口。
-- 扩展点应具备选择规则、默认/缺失行为、生命周期和兼容策略。
+- Program against stable abstractions with business meaning; callers must not depend on concrete implementations.
+- Do not invent an interface for one-time, purely internal logic with no replacement value.
+- Fake abstractions such as `IThingService` or `BaseManager<T>` are not valid interfaces without clear consumer semantics.
+- An extension point must define selection rules, default/missing behavior, lifecycle, and compatibility strategy.
 
-### 3. 里氏替换原则（LSP）
+### 3. Liskov Substitution Principle (LSP)
 
-所有替换关系——继承、策略、SPI、Plugin、Adapter、Noop/Lite/Pro 实现——必须保持调用方可依赖的行为契约。
+Every substitutable implementation—inheritance, strategy, SPI, plugin, adapter, or Noop/Lite/Pro variant—must preserve the behavior contract on which callers rely.
 
-替换实现不得无故改变前置条件、返回/状态后置条件、异常语义、事务/幂等语义、顺序、性能或资源承诺。对可替换实现编写同一份契约测试；不能通过“能编译”判定可替换。
+A replacement must not arbitrarily change preconditions, return/state postconditions, error semantics, transaction/idempotency semantics, ordering, performance, or resource guarantees. Run the same contract tests against replaceable implementations; “it compiles” does not prove substitutability.
 
-### 4. 依赖倒置原则（DIP）
+### 4. Dependency Inversion Principle (DIP)
 
-高层业务策略定义所需能力，低层实现适配该能力。高层不得反向绑定具体 SDK、Mapper、Repository、gRPC Stub、具体 Service 或某家技术厂商。
+High-level business policies define the capabilities they need; low-level implementations adapt to those capabilities. High-level code must not bind in reverse to a concrete SDK, mapper, repository, gRPC stub, concrete service, or vendor.
 
-- 跨边界、可替换、外部技术、独立部署或需要替身测试的依赖，使用消费者所需的最小 Port/SPI。
-- Port 使用调用方的业务语言，放在调用方拥有的稳定契约层；实现留在基础设施或插件内。
-- 不以服务定位器、静态全局对象或宽泛容器查询替代明确依赖。
-- 静态门面、注入式 API、函数式/流式 API 都可以是组件入口；评判标准是调用方是否依赖实现细节，而不是入口形式。
+- For cross-boundary, replaceable, external-technology, independently deployed, or test-double-friendly dependencies, define the smallest Port/SPI the consumer needs.
+- Express the Port in the caller's business language and place it in a stable contract layer owned by the caller. Keep implementations in infrastructure or plugins.
+- Do not replace explicit dependencies with service locators, static globals, or broad container lookups.
+- A static facade, injected API, functional API, or streaming API can all be valid component entry points. Judge whether callers depend on implementation details, not the entry-point form.
 
-### 5. 接口隔离原则（ISP）
+### 5. Interface Segregation Principle (ISP)
 
-接口按调用方用例切分，使调用方只依赖自己实际需要的方法和语义。
+Split interfaces by caller use case so callers depend only on the methods and semantics they need.
 
-- 禁止以“大而全 Service”作为跨模块万能入口。
-- 一个读取权限的调用方不应依赖用户创建、删除、同步等无关能力。
-- 业务边界之间禁止直接调用对方的 Mapper、Repository、Entity、具体 Application Service 或基础设施实现；仅通过最小契约 DTO/事件/Port 协作。
+- Do not use a large, all-purpose Service as a universal cross-module entry point.
+- A caller that reads permissions should not depend on unrelated user creation, deletion, or synchronization capabilities.
+- Business boundaries must not call one another's mappers, repositories, entities, concrete application services, or infrastructure implementations directly. Collaborate through minimal contract DTOs, events, or Ports.
 
-### 6. 最少知识与信息隐藏（LoD）
+### 6. Least Knowledge and Information Hiding (LoD)
 
-组件只暴露调用方完成用例所需的最小稳定契约。实现选型、对象构造、连接管理、状态机、重试、缓存、横切治理和内部协作应内聚。
+Expose only the smallest stable contract callers need to complete a use case. Keep implementation choices, object construction, connection management, state machines, retries, caches, cross-cutting policies, and internal collaboration cohesive within the component.
 
-- 配置只表达能力选择、策略和受支持的行为开关，不能迫使业务理解底层实现细节。
-- 技术实现类型不得穿透公共边界；例如某 MQTT SDK 的消息类型不应作为供其他业务/插件订阅的稳定事件类型。
-- 流式 API 必须明确背压、缓冲、顺序、丢弃策略、线程模型、错误传播及订阅生命周期；这些是行为契约，不能以“隐藏细节”为由省略。
-- “不封装”是有意决策：只有存在可替代的等价能力才封装；物理事实或无法抹平的原生语义，不额外叠加负价值包装。
+- Configuration should express capability selection, policy, and supported behavior switches. It must not force business code to understand implementation details.
+- Do not leak implementation types across public boundaries. For example, an MQTT SDK message type should not become a stable event type for other businesses or plugins to subscribe to.
+- A streaming API must define backpressure, buffering, ordering, drop policy, threading model, error propagation, and subscription lifecycle. These are behavior contracts; do not omit them under the pretext of hiding details.
+- Leaving behavior unwrapped is a deliberate decision: wrap it only when an equivalent substitute exists. Do not add valueless layers over physical facts or native semantics that cannot be normalized.
 
-## 插件化、SPI 与事件驱动
+## Plugins, SPIs, and event-driven design
 
-插件化不是把类移动到 JAR；它要求宿主、插件和插件之间只通过稳定契约协作。
+Plugin architecture is more than moving classes into a JAR. The host, plugins, and plugins collaborating with one another must communicate only through stable contracts.
 
 ```text
 launcher -> core-contract + selected plugins
@@ -111,48 +111,48 @@ plugin   -> implements SPI
 plugin   -> subscribes to Event Contract
 ```
 
-- Launcher 只聚合被选中的插件和通用运行时能力，不承载业务 Controller 或具体业务实现。
-- “需要一个同步结果/能力”时使用最小 Port 或 SPI。
-- “某项事实已经发生，多个独立职责可能响应”时发布业务事件。
-- 同一职责内部连续步骤使用普通内部调用，不制造事件风暴。
-- 发布方只发布稳定的业务事实，不直接依赖订阅方；订阅方自行声明关心的事件。新增或移除插件不修改发布方。
-- 事件总线/分发机制业务无关；事件本身必须有明确业务语义。禁止 `GenericEvent<Map<String,Object>>` 之类把耦合转移到字符串和猜测字段的做法。
-- 被多个模块理解的事件放入稳定 `contract`/`protocol` 模块；仅插件内部使用的事件留在插件内部。可选插件的实现包不能成为核心或其他插件的事件类型来源。
-- 跨事务、跨进程或跨插件边界的事件必须定义发布时机、投递语义、重复与幂等、重试/补偿、顺序、背压及可观测性。
-- SPI 不得退化为服务定位器；事件不得形成无法追踪的隐式调用链或循环依赖。
+- The launcher assembles selected plugins and general runtime capabilities; it does not contain business controllers or concrete business implementations.
+- Use the smallest Port or SPI when a caller needs a synchronous result or capability.
+- Publish a business event when a fact has occurred and multiple independent responsibilities may respond.
+- Use ordinary internal calls for consecutive steps within one responsibility; do not create an event storm.
+- Publishers emit stable business facts without depending on subscribers. Subscribers declare which events they handle. Adding or removing a plugin must not require changing the publisher.
+- Event buses and dispatch mechanisms are business-neutral; each event must have clear business semantics. Do not shift coupling to strings and guessed fields with constructs such as `GenericEvent<Map<String,Object>>`.
+- Place events understood by multiple modules in a stable `contract` or `protocol` module. Keep plugin-internal events within the plugin. An optional plugin's implementation package must not provide event types for the core or other plugins.
+- Events crossing transaction, process, or plugin boundaries must define publication timing, delivery guarantees, duplication/idempotency, retry/compensation, ordering, backpressure, and observability.
+- An SPI must not degrade into a service locator. Events must not create untraceable implicit call chains or circular dependencies.
 
-## 跨模块契约与插件交付
+## Cross-module contracts and plugin delivery
 
-跨职责协作遵守项目已有的插件、注册与装配方式。每个接口明确一处权威定义及维护人。消费方用成功与关键失败场景说明调用意图，提供方确认可兑现的输入、输出、状态、错误和副作用。同步或异步的完成条件、超时、重试、幂等、顺序及持久化承诺按实际场景明确。数据所有者负责规则和写入，消费方依赖公开类型与行为。
+Cross-responsibility collaboration must follow the project's existing plugin, registration, and assembly approach. Each interface has one authoritative definition and owner. Consumers describe intent through success and key failure scenarios; providers confirm the inputs, outputs, states, errors, and side effects they can support. Define completion conditions, timeouts, retries, idempotency, ordering, and persistence guarantees for synchronous or asynchronous work as appropriate. Data owners own the rules and writes; consumers depend on public types and behavior.
 
-概要设计的 Draft 用于分工和发现未知。详设时双方在同一份定义上评审，必要时先验证外部约束。设计决定的确认按[设计模式门禁](#需求明确后的设计模式门禁强制)执行。
+High-level design Drafts support work assignment and discovery of unknowns. During detailed design, both sides review the same definition and validate external constraints when needed. Confirm design decisions using the [design-pattern gate](#required-design-pattern-gate-after-requirements-are-clear).
 
-Beta 交付包括项目原生的接口或协议、跨边界的数据结构、成功与失败样例、可执行的最小消费用例。优先提交至协作者可取得的共享基线。消费方能从指定提交或制品正常引用并运行样例，且此过程无需提供方真实实现。测试替身保持在开发或测试路径。正式装配由指定负责人接入真实实现。
+A Beta delivery includes the project's native interface or protocol, cross-boundary data structures, success and failure examples, and a runnable minimal consumer example. Prefer a shared baseline available to collaborators. A consumer must be able to reference the specified commit or artifact and run the example without the provider's real implementation. Keep test doubles on development or test paths. The designated owner connects the real implementation during formal assembly.
 
-维护人从权威来源提出兼容变更。影响现有消费方时，说明语义差异、受影响版本、迁移顺序和重测范围。已有调用方依赖的字段、错误、默认值、幂等或副作用均纳入兼容判断。按需以共享契约测试验证不同实现，并区分 Beta 可消费与真实集成通过。
+Owners propose compatibility changes from the authoritative source. When existing consumers are affected, describe semantic differences, affected versions, migration order, and retest scope. Compatibility review includes fields, errors, defaults, idempotency, and side effects on which callers rely. Use shared contract tests across implementations as needed, and distinguish “consumable Beta” from “real integration passed.”
 
-## 编码前门禁与交付自检
+## Pre-coding gate and delivery review
 
-编码前给出与改动规模相称的设计说明。至少回答：
+Before coding, provide a design explanation proportionate to the change. At minimum, answer:
 
-- 业务边界、唯一职责与数据归属是什么？
-- 哪些依赖是同步能力请求，哪些是异步事实响应？
-- 哪个最小契约由谁拥有，具体实现藏在哪里？
-- 新的可变点如何扩展而不修改稳定核心？
-- 是否需要插件、SPI、事件或普通内部调用；为什么？
-- 是否复用了正确的既有抽象或共享能力，并已核对真实契约？
+- What is the business boundary, single responsibility, and data ownership?
+- Which dependencies are synchronous capability requests, and which are asynchronous responses to facts?
+- Who owns the smallest contract, and where is the concrete implementation hidden?
+- How will new variation be extended without changing the stable core?
+- Are plugins, SPIs, events, or ordinary internal calls needed, and why?
+- Is the right existing abstraction or shared capability reused, with its actual contract verified?
 
-提交实现前自检：
+Before submitting the implementation, check:
 
-- 是否把 Controller、业务编排、规则和基础设施混在同一个类/模块？
-- 是否新增了跨边界 Mapper/Entity/具体实现依赖？
-- 是否存在新厂商/套餐/插件分支被写进核心？
-- 可替换实现是否保持契约并有契约测试？
-- 事件与流的投递及失败语义是否明确？
-- 是否用 suppression、吞异常、魔法字符串、宽泛扫描或跨层 SQL 掩盖了设计债务？
+- Have controllers, business orchestration, rules, and infrastructure been mixed in one class or module?
+- Have cross-boundary dependencies on mappers, entities, or concrete implementations been added?
+- Have branches for a new vendor, plan, or plugin been added to the core?
+- Do replaceable implementations preserve the contract and have contract tests?
+- Are delivery and failure semantics clear for events and streams?
+- Are design debts being hidden by suppression, swallowed errors, magic strings, broad scanning, or cross-layer SQL?
 
-## 例外
+## Exceptions
 
-例外必须显式说明：违反哪条原则、为何当前不可避免、影响范围、保护措施、退出条件和后续归还计划。未经用户明确同意，不把临时权衡伪装成通用规范。
+State any exception explicitly: which principle it violates, why the exception is currently unavoidable, its scope, safeguards, exit condition, and recovery plan. Do not present a temporary tradeoff as a general rule without the user's explicit approval.
 
-本 Skill 是可演进的设计宪法。用户后续确认的新规则优先于本文件，并应以可执行、可检查的语言更新到此处。
+This Skill is an evolving design constitution. A new rule later confirmed by the user takes precedence over this file and should be added here in actionable, verifiable language.

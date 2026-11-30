@@ -1,62 +1,62 @@
-# 23 种设计模式决策表
+# GoF 23-Pattern Decision Guide
 
-本表用于“需求和详细设计明确后、编码开始前”的模式评估。它列出 GoF 23 种模式的真实问题、选择信号与误用防护；不是要求每个需求套用模式的清单。
+Use this guide to assess patterns after requirements and detailed design are clear but before coding starts. It describes the real problems each of the 23 GoF patterns may solve, selection signals, and safeguards against misuse. It is not a checklist requiring a pattern for every requirement.
 
-先问问题，再选模式。一个需求可能不需要任何模式，也可能组合多个模式。模式的目的只能是降低真实耦合、隔离真实变化或澄清真实行为，不能是增加类数量。
+Start with the problem, then consider patterns. A requirement may need no pattern or a combination of patterns. The purpose is to reduce real coupling, isolate real change, or clarify real behavior—not to increase the number of classes.
 
-## 创建型
+## Creational patterns
 
-| 模式 | 何时考虑：实际要解决的问题 | 正确落点与收益 | 防止选错 |
+| Pattern | When to consider: problem to solve | Appropriate fit and benefit | Safeguard against a poor choice |
 |---|---|---|---|
-| 单例 Singleton | 同一运行时确实需要一份共享、无状态或受控状态的资源；自行反复构造会造成资源浪费或配置不一致。 | 优先使用 DI 容器的 singleton scope 管理连接池、指标注册器、不可变配置访问等。 | 禁止把任意业务 Service 做成静态全局单例；它会隐藏依赖、污染测试、破坏隔离。需要请求上下文、租户或可替换实现时不用它。 |
-| 工厂方法 Factory Method | 调用方现在必须 `new` 具体实现；新增实现会修改调用方分支。 | 由工厂根据明确选择规则返回一个稳定产品接口，如模型客户端、存储客户端或解析器。调用方依赖产品契约。 | 只有一个固定实现且无变化信号时不建工厂；工厂不能变成包含所有业务判断的巨型 `switch`。 |
-| 抽象工厂 Abstract Factory | 需要成组切换彼此兼容的对象，而非仅替换一个对象；错误混搭会出错。 | 一个厂商/运行环境工厂统一生产兼容的存储、消息、鉴权或 UI 组件族。 | 仅有一个独立可替换对象时用工厂方法或 SPI；不要为普通 DTO 创建抽象工厂。 |
-| 建造者 Builder | 构造对象参数多、可选项多、顺序易错，或构造过程要校验组合约束。 | 用于复杂请求、插件描述、工作流定义、查询条件，集中完成必填校验与不可变对象构建。 | 两三个字段的简单值对象直接构造；Builder 不承载业务流程或后续副作用。 |
-| 原型 Prototype | 创建成本高但对象可从模板复制后局部修改；手工复制遗漏字段。 | 用于 Agent、知识库、工作流或配置模板的复制，明确哪些配置继承、哪些身份/状态重置。 | 必须明确深拷贝和共享引用；不可复制连接、事务、用户身份、运行时句柄等带生命周期的对象。 |
+| Singleton | One shared, stateless or controlled-state resource is genuinely needed within a runtime. Repeated construction wastes resources or creates inconsistent configuration. | Prefer a dependency-injection container's singleton scope for connection pools, metrics registries, and access to immutable configuration. | Do not turn an arbitrary business service into a static global singleton; this hides dependencies, harms tests, and breaks isolation. Avoid it for request context, tenancy, or replaceable implementations. |
+| Factory Method | Callers currently instantiate a concrete implementation, so adding another implementation changes caller branches. | A factory applies explicit selection rules and returns a stable product interface, such as a model client, storage client, or parser. Callers depend on the product contract. | Do not add a factory for one fixed implementation with no signal of change. Do not turn it into a giant `switch` containing all business decisions. |
+| Abstract Factory | Several compatible objects must switch as a family; replacing only one object is insufficient and mixing incompatible objects would fail. | A vendor/runtime factory produces a compatible family of storage, messaging, authorization, or UI components. | For one independently replaceable object, use a factory method or SPI. Do not create abstract factories for ordinary DTOs. |
+| Builder | An object has many parameters or optional values, construction order is error-prone, or combinations need validation. | Build complex requests, plugin descriptors, workflow definitions, or query criteria, centralizing required-field checks and immutable-object construction. | Construct simple value objects with two or three fields directly. A builder does not own business workflows or later side effects. |
+| Prototype | Creation is expensive, but an object can be copied from a template and locally modified; manual copying risks omitting fields. | Copy agent, knowledge-base, workflow, or configuration templates, explicitly deciding which settings are inherited and which identity/state is reset. | Define deep-copy and shared-reference behavior. Do not copy objects with lifecycles such as connections, transactions, user identity, or runtime handles. |
 
-## 结构型
+## Structural patterns
 
-| 模式 | 何时考虑：实际要解决的问题 | 正确落点与收益 | 防止选错 |
+| Pattern | When to consider: problem to solve | Appropriate fit and benefit | Safeguard against a poor choice |
 |---|---|---|---|
-| 适配器 Adapter | 业务接口与第三方/旧系统接口不同，直接使用 SDK 会把厂商类型和语义扩散到业务。 | 在基础设施或插件内将 SDK 翻译为业务拥有的 Port/DTO；可替换厂商而不改业务。 | 适配器不是简单转发器的同义词；若无语义转换且无需隔离，可直接依赖稳定库。不得把 SDK 类型穿透 Port。 |
-| 桥接 Bridge | 两个变化维度独立增长，继承会产生组合爆炸。 | 以组合拆开抽象维度和实现维度，如通知内容类型 × 投递渠道、业务消息 × 传输协议。 | 只有一个变化维度时用策略；维度并不独立时不要硬拆成两层。 |
-| 组合 Composite | 叶子与容器需要被调用方一致处理，且天然构成递归树。 | 菜单、组织、目录、权限、工作流节点以统一节点契约遍历和操作。 | 不要为了遍历普通列表引入组合；树的删除、权限、聚合和循环引用规则必须明确。 |
-| 装饰器 Decorator | 同一能力要按需叠加缓存、审计、限流、重试、指标等，而不修改核心实现或制造子类爆炸。 | 以相同能力接口包装下一层实现，可按配置组合横切行为。 | 已有一致的框架机制时优先复用；装饰顺序会影响语义，必须显式定义并测试。 |
-| 外观 Facade | 调用方为完成一个用例必须理解多个子系统、复杂初始化或调用顺序。 | 向业务提供少量业务语义 API，内部内聚连接、序列化、重试、状态机和横切规则。 | 外观不应成为万能 God Service；接口仍须按消费者拆分，不能把所有子系统方法原样暴露。 |
-| 享元 Flyweight | 存在海量重复、不可变且可共享的细粒度对象，内存/创建开销成为真实瓶颈。 | 共享字典、权限定义、不可变规则、元数据；将变化的上下文留给调用方。 | 先用真实 profiling 证明问题；绝不共享用户态、可变对象或包含租户/权限状态的数据。 |
-| 代理 Proxy | 访问对象需要额外控制：远程调用、延迟加载、权限、缓存或保护，而调用方希望保留同一契约。 | 在契约后提供远程/懒加载/保护/缓存代理，并清楚说明失败、时延和一致性。 | 不要把业务规则藏进不可见代理；缓存代理不得改变正确性语义却不告知调用方。 |
+| Adapter | A business interface differs from a third-party or legacy interface; direct SDK use would spread vendor types and semantics into business code. | Translate the SDK into a business-owned Port/DTO inside infrastructure or a plugin. Vendors can be replaced without changing business code. | An adapter is not merely another name for a pass-through. If no semantic translation or isolation is needed, use the stable library directly. Never leak SDK types through the Port. |
+| Bridge | Two dimensions of change grow independently and inheritance would create a combinatorial explosion. | Separate abstraction and implementation dimensions with composition, such as notification content × delivery channel or business message × transport protocol. | Use Strategy when only one dimension changes. Do not force two layers when the dimensions are not independent. |
+| Composite | Callers need to treat leaves and containers uniformly, and the structure is naturally a recursive tree. | Use a common node contract to traverse or operate on menus, organizations, directories, permission trees, or workflow nodes. | Do not introduce Composite just to traverse a plain list. Define deletion, authorization, aggregation, and cycle rules for the tree. |
+| Decorator | One capability needs optional layers such as caching, audit, rate limiting, retries, or metrics without changing the core or creating many subclasses. | Wrap the next implementation with the same capability interface so cross-cutting behavior can be composed by configuration. | Reuse consistent framework mechanisms when available. Define and test order explicitly when decorator order changes semantics. |
+| Facade | Callers must understand many subsystems, complex initialization, or call order to complete one use case. | Expose a small set of business-semantic APIs while keeping connections, serialization, retries, state machines, and cross-cutting rules cohesive internally. | A facade must not become a universal God Service. Segregate interfaces by consumer; do not expose every subsystem method unchanged. |
+| Flyweight | Many repeated, immutable, fine-grained objects create a real memory or construction bottleneck. | Share dictionaries, permission definitions, immutable rules, or metadata; keep variable context with the caller. | Prove the problem with profiling first. Never share user-state, mutable objects, or data containing tenant/authorization state. |
+| Proxy | Access needs additional control for remote calls, lazy loading, authorization, caching, or protection while callers retain the same contract. | Provide a remote, lazy, protective, or caching proxy behind the contract, with failure, latency, and consistency behavior made clear. | Do not hide business rules in an invisible proxy. A caching proxy must not silently change correctness semantics. |
 
-## 行为型
+## Behavioral patterns
 
-| 模式 | 何时考虑：实际要解决的问题 | 正确落点与收益 | 防止选错 |
+| Pattern | When to consider: problem to solve | Appropriate fit and benefit | Safeguard against a poor choice |
 |---|---|---|---|
-| 责任链 Chain of Responsibility | 流程由多个可独立增删、顺序明确的处理步骤组成，主流程开始堆积 `if/else`。 | 用于网关过滤、导入校验、模型调用前后处理、审批规则链；每个处理器只处理自身职责。 | 明确顺序、短路、错误和“无人处理”语义；强依赖前一步结果且无法独立的内部步骤不必强拆链。 |
-| 命令 Command | 一项操作需要排队、重试、延迟、审计、撤销或交给异步执行器。 | 将重建索引、批量导入、同步任务封装为带参数和身份信息的命令，可持久化和观测。 | 简单同步方法调用不要包装命令；命令幂等、权限、重试和结果查询必须在设计中明确。 |
-| 解释器 Interpreter | 业务规则需要由表达式/DSL 配置并被运行时解释，持续硬编码条件会失控。 | 用于人群条件、路由、告警、权限表达式；先定义有限语法、类型和错误提示。 | 规则简单时使用策略或配置；复杂语言不要手写脆弱解释器，采用成熟 parser/rule engine 并隔离它。 |
-| 迭代器 Iterator | 调用方需要遍历集合，却不应依赖其存储、分页或游标实现。 | 对分页扫描、树遍历、插件枚举提供稳定遍历协议。 | 语言/集合库已提供时直接使用；不能用迭代器掩盖无限扫描、资源未关闭或 N+1 查询。 |
-| 中介者 Mediator | 多个对象为完成一个同步交互相互直接调用，形成网状依赖。 | 在工作流编排、复杂交互表单、多个协作对象的同步协调中集中协调规则。 | “已经发生的事实由多个独立方响应”应使用事件/观察者；中介者不能演变为超大 Orchestrator 或 God Service。 |
-| 备忘录 Memento | 需要保存、恢复、比较历史状态，同时不能向外暴露对象内部字段。 | 草稿、撤销、配置版本、工作流检查点保存不可变快照或版本引用。 | 大对象优先差异或版本化存储；必须明确快照生命周期、权限、加密和存储成本。 |
-| 观察者 Observer | 一项业务事实发生后，多个独立职责可能响应；发布方不应依赖订阅方。 | 发布明确领域事件，索引、审计、通知、统计和可选插件自行订阅；新增/移除订阅者不改发布方。 | 需要立即返回结果的能力请求用 Port/SPI；事件必须定义投递时机、幂等、重试、顺序、背压和可观测性，防止事件风暴与循环链。 |
-| 状态 State | 对象行为随自身生命周期状态改变，状态判断散落在大量条件分支中。 | 订单、索引、同步作业、审批等用状态对象或状态机定义合法迁移与状态专属行为。 | 状态很少且不会增长时简单枚举判断更清楚；必须有迁移表、并发控制、持久化与非法状态处理。 |
-| 策略 Strategy | 同一用例的算法/规则会随产品、租户、渠道、厂商或配置变化。 | 用于模型路由、检索、定价、重试、选路；通过 SPI/插件注册策略，核心依赖最小策略契约。 | 规则从不变化时不要抽象；选择逻辑不能散落到调用方，需定义默认、优先级、缺失和冲突语义。 |
-| 模板方法 Template Method | 多个流程骨架稳定，仅少数步骤不同，复制粘贴使流程漂移。 | 将固定流程放在基类，扩展点由子类实现；用于受控的导入、同步或生命周期流程。 | 优先评估“组合 + 策略/责任链”，避免继承层级僵化；子类不得破坏基类的事务、异常和顺序契约。 |
-| 访问者 Visitor | 数据结构/节点类型稳定，但对它们执行的操作不断增加。 | 对 AST、规则树、工作流节点增加校验、导出、统计等操作而不污染节点类。 | 节点类型频繁新增时 Visitor 代价很高；普通业务 CRUD 不要使用 Visitor。 |
+| Chain of Responsibility | A workflow has independently addable/removable steps with a defined order, and the main flow is accumulating `if/else` branches. | Gateway filters, import validation, model-call middleware, or approval-rule chains; each handler owns one responsibility. | Define order, short-circuiting, errors, and the “no handler” case. Do not split tightly coupled internal steps into a chain without need. |
+| Command | An operation must be queued, retried, delayed, audited, undone, or delegated to an asynchronous executor. | Encapsulate reindexing, batch imports, or synchronization tasks with parameters and identity so they can be persisted and observed. | Do not wrap a simple synchronous method in a command. Define command idempotency, permissions, retry, and result lookup. |
+| Interpreter | Business rules must be configured as expressions or a DSL and interpreted at runtime; hard-coded conditions are becoming unmanageable. | Audience conditions, routing, alerts, or permission expressions, after defining a limited grammar, types, and error messages. | Use Strategy or configuration for simple rules. Do not hand-build a fragile interpreter for a complex language; use a mature parser/rule engine behind an isolated boundary. |
+| Iterator | Callers need to traverse a collection without depending on storage, pagination, or cursor implementation. | Provide a stable traversal protocol for paged scans, tree traversal, or plugin enumeration. | Use the language/collection library when it already fits. Do not hide unbounded scans, unclosed resources, or N+1 queries behind an iterator. |
+| Mediator | Several objects directly call one another during a synchronous interaction, creating a dependency mesh. | Centralize coordination rules for workflow orchestration, complex interactive forms, or synchronous collaboration among several objects. | If multiple independent parties respond to an event that already happened, use events/Observer. Do not let the mediator become a huge orchestrator or God Service. |
+| Memento | State history must be saved, restored, or compared without exposing an object's internal fields. | Store immutable snapshots or version references for drafts, undo, configuration versions, or workflow checkpoints. | Prefer diffs or versioned storage for large objects. Define snapshot lifecycle, authorization, encryption, and storage cost. |
+| Observer | After a business fact occurs, multiple independent responsibilities may respond and the publisher should not depend on subscribers. | Publish a clear domain event for indexing, audit, notifications, analytics, or optional plugins. Adding/removing subscribers does not change the publisher. | Use a Port/SPI for a capability request that needs an immediate result. Define event timing, idempotency, retry, ordering, backpressure, and observability; prevent event storms and cycles. |
+| State | An object's behavior changes with its lifecycle state, and state checks are scattered across many conditionals. | Use state objects or a state machine for orders, indexes, sync jobs, or approvals to define valid transitions and state-specific behavior. | A small, stable set of states may be clearer as simple enum checks. Define a transition table, concurrency control, persistence, and invalid-state handling. |
+| Strategy | An algorithm or rule for the same use case varies by product, tenant, channel, vendor, or configuration. | Model routing, retrieval, pricing, retries, or path selection as strategies registered through an SPI/plugin; keep the core dependent on a minimal strategy contract. | Do not abstract a rule that never changes. Keep selection logic out of callers and define default, priority, missing, and conflict behavior. |
+| Template Method | Several workflows share a stable skeleton with only a few varying steps, and copy/paste is causing drift. | Keep the fixed workflow in a base class and make extension steps explicit for controlled imports, synchronization, or lifecycle flows. | Prefer evaluating composition with Strategy/Chain first; inheritance can become rigid. Subclasses must preserve transaction, error, and ordering contracts. |
+| Visitor | Data structures/node types are stable, but the operations applied to them keep growing. | Add validation, export, or analytics over ASTs, rule trees, or workflow nodes without adding behavior to each node class. | Visitor becomes costly when node types change often. Do not use it for ordinary business CRUD. |
 
-## 高风险混淆与快速选择
+## Common confusions and quick selection
 
-| 混淆 | 选择规则 |
+| Confusion | Selection rule |
 |---|---|
-| Strategy vs State | 外部选择不同算法用 Strategy；对象因自身生命周期改变行为用 State。 |
-| Observer vs Mediator | 事实发生、多方独立响应使用 Observer/事件；多对象必须同步协调完成一个交互使用 Mediator。 |
-| Adapter vs Facade | 翻译不兼容接口使用 Adapter；收敛复杂子系统为少量业务入口使用 Facade。 |
-| Factory vs Builder | 决定创建哪一种实现使用 Factory；逐步组装复杂对象使用 Builder。 |
-| Decorator vs Proxy | 有意叠加行为使用 Decorator；控制访问、远程、懒加载或缓存使用 Proxy。 |
-| Template Method vs Strategy | 流程骨架与扩展步骤稳定时才用 Template Method；算法可独立替换且应避免继承时用 Strategy。 |
+| Strategy vs. State | Choose Strategy for externally selected algorithms; choose State when an object's behavior changes with its own lifecycle. |
+| Observer vs. Mediator | Use Observer/events when a fact occurs and independent parties respond; use Mediator when objects must coordinate synchronously to complete one interaction. |
+| Adapter vs. Facade | Use Adapter to translate an incompatible interface; use Facade to consolidate complex subsystems behind a few business entry points. |
+| Factory vs. Builder | Use Factory to choose which implementation to create; use Builder to assemble a complex object step by step. |
+| Decorator vs. Proxy | Use Decorator to intentionally add behavior; use Proxy to control access, remoting, lazy loading, or caching. |
+| Template Method vs. Strategy | Use Template Method only when the workflow skeleton and extension steps are stable; use Strategy when algorithms are independently replaceable and inheritance should be avoided. |
 
-## 通用验证要求
+## General verification requirements
 
-- 可替换实现：同一份契约测试，覆盖成功、失败、边界、异常、幂等、时序和性能承诺。
-- 事件/观察者：覆盖发布时机、重复投递、失败、重试/补偿、订阅者缺失、顺序与背压。
-- 状态/流程：覆盖合法和非法迁移、并发冲突、恢复和终止。
-- 适配器/代理/外观：覆盖技术类型不泄漏、底层替换、错误映射与资源释放。
-- 插件：覆盖选中、未选中、缺失实现、实现冲突及物理裁剪后的启动/契约行为。
+- **Replaceable implementations:** Run the same contract tests for success, failure, boundaries, exceptions, idempotency, timing, and performance guarantees.
+- **Events/Observer:** Verify publication timing, duplicate delivery, failure, retry/compensation, missing subscribers, ordering, and backpressure.
+- **State/workflows:** Verify valid/invalid transitions, concurrency conflicts, recovery, and termination.
+- **Adapters/proxies/facades:** Verify that technology types do not leak, lower-level implementations can be replaced, errors are mapped, and resources are released.
+- **Plugins:** Verify selected/unselected/missing implementations, implementation conflicts, and startup/contract behavior after physical exclusion.

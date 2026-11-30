@@ -1,65 +1,65 @@
-# 工作流与追踪
+# Workflow and Traceability
 
-## 产品自主规划与需求验证
+## Product discovery and problem validation
 
-产品愿景说明希望创造什么长期结果；定位说明目标客户、价值、差异化假设和非目标。愿景、用户问题和市场信号共同决定能力选择，不从“客户要求实现某技术”直接跳到编码。
+A product vision describes the long-term outcome to create. Positioning describes target customers, value, differentiation hypotheses, and non-goals. Vision, user problems, and market signals inform capability choices; do not jump from “a customer asked for this technology” directly to coding.
 
-需求发现记录角色、情境、目标、现有做法、痛点、影响与来源。区分客户原话、实际观察和作者推断。toB 区分购买决策者、业务管理员、实际使用者和客户 IT；toC 关注个体场景、使用门槛和留存价值。产品可能只面向其中一类，不凭框架补造另一类客户。
+For each discovered need, record the role, context, goal, current approach, pain, impact, and source. Distinguish customer quotations, direct observations, and author inferences. For business-to-business products, distinguish purchasing decision-makers, business administrators, end users, and customer IT. For consumer products, consider individual contexts, adoption barriers, and retention value. A product may serve only one of these markets; do not invent the other audience to fill in a framework.
 
-访谈、支持记录、使用行为和市场研究可互补；没有实际研究就标记假设和验证方法，不声称市场已经证实。竞争分析核查厂商一手来源，写明产品版本、日期、比较维度及限制；没有证据的优势是待验证主张。无需为采用本流程强行购买工具、采集用户信息或安排固定数量访谈。
+Interviews, support records, usage behavior, and market research can complement one another. If no research has been conducted, label the assumption and the validation method; do not claim the market has confirmed it. For competitor analysis, check primary vendor sources and record product version, date, comparison dimensions, and limitations. An advantage without evidence is a claim to validate. Adopting this workflow does not require purchasing tools, collecting user data, or scheduling a fixed number of interviews.
 
-## 从蓝图到当前版本
+## From blueprint to current release
 
-能力蓝图说明目标产品由哪些能力构成、怎样协作、哪些约束贯穿全局；它不是已实现清单。功能目录说明面向用户的功能、所属域、适用角色、价值、限制和状态。技术能力可以支持多个产品功能，产品功能也可以组合多个能力。
+A capability blueprint describes the target product's capabilities, how they collaborate, and which constraints apply across them. It is not a list of implemented features. A feature catalog describes user-facing features, their domains, applicable roles, value, limits, and status. A technical capability may support several product features, and a product feature may combine several capabilities.
 
-功能全景从核心用户任务与结果展开，核心和支撑关系由产品定位决定，不能由历史局部操作清单反向规定整个产品。业务能力提炼以完整用户路径为切片，局部操作放回其所属任务，不预设任何特定界面类型必然属于核心或支撑。访问/运行覆盖、各环节实现与完整路径验证各有证据边界，未覆盖的能力、入口或环境不自动继承其他范围的结果。
+Build the feature landscape from core user tasks and outcomes. Let product positioning determine core and supporting relationships; do not let a historical list of local operations define the whole product. Derive business capabilities from complete user paths, placing local operations within their parent tasks. Do not assume a particular interface type is inherently core or supporting. Access/runtime coverage, implementation of individual steps, and verification of the complete path have separate evidence boundaries. An uncovered capability, entry point, or environment does not inherit results from another scope.
 
-阶段选择考虑价值与需求证据、风险、依赖、可验证性、运营成本和演进成本，不强制使用某个评分公式。对未来能力只保留有明确理由的边界和演进空间；已稳定基础设施或中台优先复用，实际 API 能力需查证。
+Choose stages based on value and demand evidence, risk, dependencies, verifiability, operating cost, and evolution cost. Do not mandate a scoring formula. Preserve only justified boundaries and room for future evolution. Prefer established infrastructure or platforms for reuse, but verify the actual API capability.
 
-正式产品定义可以声明当前版本及目标范围；开发路线、任务排期和执行计划按中间材料管理，不通过把执行计划改名“蓝图”来进入正式体系。蓝图中的未来目标必须与当前可用范围明确分开。范围承诺、版本发布和旧资料清理仍须遵守本轮授权。
+Formal product definition may state current-release scope and target scope. Manage development roadmaps, task schedules, and execution plans as intermediate materials; do not move an execution plan into the formal system by renaming it a “blueprint.” Clearly distinguish future goals in a blueprint from currently available scope. Scope commitments, releases, and cleanup of old materials still require authorization for the current task.
 
-## 逐层分解
+## Progressive decomposition
 
-| 层次 | 本层要回答的问题 | 不要误当成 |
+| Level | Question answered at this level | Do not confuse it with |
 |---|---|---|
-| 产品全景 | 整体价值是什么，功能怎样构成完整产品？ | 菜单列表或服务拓扑 |
-| 功能域 | 哪组目标和规则由谁负责，与其他域交接什么？ | 任意文件夹分类 |
-| 功能 | 用户获得什么可观察结果，范围与非目标是什么？ | 某个 Controller 或组件 |
-| 用例 | 谁在什么条件下触发，正常/失败/取消后发生什么？ | 只有 happy path 的操作步骤 |
-| 规则与验收 | 权限、约束、状态、输入边界及结果如何判定？ | 无断言的测试标题 |
+| Product landscape | What is the overall value, and how do the features form a complete product? | A menu list or service topology |
+| Feature area | Who owns this group of goals and rules, and what does it hand off to other areas? | An arbitrary folder category |
+| Feature | What observable outcome does the user get? What are the scope and non-goals? | A controller or component |
+| Use case | Who triggers it, under what conditions, and what happens on success, failure, or cancellation? | Steps that cover only the happy path |
+| Rules and acceptance | How are permissions, constraints, states, input boundaries, and outcomes evaluated? | A test title without assertions |
 
-层次按实际规模裁剪，不强迫小功能填满五层，不因行数或模板要求机械拆分。拆分依据是独立目标、规则拥有者、生命周期或变化边界。可将复杂功能拆成子功能，但避免无限细化到每个类或字段都生成 PRD。
+Scale the levels to the actual product. Do not make a small feature fill all five levels or split work mechanically to satisfy line counts or templates. Decompose around independent goals, rule owners, lifecycle, or change boundaries. A complex feature may have subfeatures, but do not refine indefinitely until every class or field has its own PRD.
 
-每个功能必须在上层地图有位置；横切能力可以被多处引用，不复制拥有权。先解释功能边界，再说明实现分工，防止架构依赖关系污染产品认知层次。
+Every feature must have a place in its parent map. Cross-cutting capabilities may be referenced from multiple features without copying ownership. Explain feature boundaries before implementation responsibilities so architecture dependencies do not distort the product's conceptual hierarchy.
 
-## 需求到设计
+## From requirements to design
 
-需求包括角色与权限、前置条件、触发、输入、正常/异常/取消流程、结果、副作用、业务规则和验收条件。性能、容量、可用性、安全、隐私、租户、成本、可访问性等非功能需求给出场景与可判定目标；缺少目标值时标待确认，不编造 SLA。
+Requirements cover roles and permissions, preconditions, triggers, inputs, normal/exception/cancellation flows, outcomes, side effects, business rules, and acceptance criteria. For non-functional requirements such as performance, capacity, availability, security, privacy, tenancy, cost, and accessibility, define a scenario and a measurable goal. If the target is missing, mark it for confirmation rather than inventing an SLA.
 
-架构在总体层解释系统边界、上下文、部署与协作，功能设计解释职责分配、依赖、状态、事务、幂等、并发、失败恢复与数据所有权。一个功能可以跨组件，一个组件可以支撑多个功能；以映射关系连接，不要求一功能一服务。
+At the architecture level, explain system boundaries, contexts, deployment, and collaboration. Feature design explains responsibility allocation, dependencies, state, transactions, idempotency, concurrency, failure recovery, and data ownership. A feature may span components, and a component may support several features; connect them through mappings rather than requiring one service per feature.
 
-共享通信规范由版本化协议套件主管；模块设计说明怎样使用它。接口与数据定义说明字段语义、错误、权限、兼容性及调用条件，而非仅记录实现类。配置说明用途、何时使用/不使用、枚举各值、显式默认值及生效方式。
+The versioned protocol suite is the authority for shared communication rules; module design explains how to use it. Interface and data definitions describe field semantics, errors, permissions, compatibility, and invocation conditions rather than merely naming implementation classes. Configuration documentation explains purpose, when to use or avoid it, each value, explicit defaults, and how it takes effect.
 
-技术限制可以反馈到需求和产品取舍。未经确认，不悄悄降低验收要求或把实现缺口写成已批准范围缩减；先记录影响，再寻求相应决策。
+Technical constraints may lead to changes in requirements and product tradeoffs. Do not silently lower acceptance criteria or describe an implementation gap as an approved scope reduction. First record the impact, then seek the relevant decision.
 
-## 双向追踪
+## Bidirectional traceability
 
-沿用项目现有稳定 ID 和来源；新项目确有需要时，可采用 VISION、PROBLEM、CAP、FEAT、UC、REQ、AC、DES、CONTRACT、TC 等前缀，但不为建立框架批量改号。
+Reuse stable IDs and sources from the project. A new project may use prefixes such as VISION, PROBLEM, CAP, FEAT, UC, REQ, AC, DES, CONTRACT, and TC when needed; do not renumber everything just to establish a framework.
 
-最小追踪关系是：问题/产品目标 ↔ 功能/用例 ↔ 需求/验收条件 ↔ 设计/契约 ↔ 测试与证据。实现路径可在需要时关联源码、迁移和配置；不是所有层次都必须一个独立文件。
+The minimum traceability path is: problem/product goal ↔ feature/use case ↔ requirement/acceptance criterion ↔ design/contract ↔ test/evidence. Link implementation artifacts such as source code, migrations, and configuration when useful; not every level needs its own file.
 
-优先保存局部关联和必要的汇总矩阵，不为小项目维护庞大的空表。矩阵记录关系，正式主文档负责定义；不得把同一段业务规则复制到矩阵、PRD、设计和测试四处。
+Prefer local links and a necessary summary matrix over a large empty table for a small project. The matrix records relationships; the formal source documents define them. Do not copy the same business rule into a matrix, PRD, design, and test plan.
 
-变更时检查双向影响：改变需求会影响设计、测试、客户说明和运维；运行反馈也可能改变需求或蓝图。保持规则 ID 稳定或明确替代关系，不通过无痕删除掩盖差异。
+For a change, inspect impact in both directions: a requirement change may affect design, tests, customer explanations, and operations; runtime feedback may change a requirement or blueprint. Keep rule IDs stable or record explicit supersession rather than hiding differences through silent deletion.
 
-## 测试与运营反馈
+## Testing and operational feedback
 
-产品/场景层验证完整业务结果；功能层验证跨模块协作；用例/规则层验证正常、异常、边界、权限、状态及副作用。风险相关时补充安全、租户隔离、并发、性能、恢复等用例，不把每一类测试无差别施加给所有功能。
+At the product/scenario level, verify the complete business outcome. At the feature level, verify collaboration across modules. At the use-case/rule level, verify normal and exceptional behavior, boundaries, permissions, state, and side effects. Add security, tenant isolation, concurrency, performance, or recovery scenarios when the risk warrants them; do not apply every test category indiscriminately to every feature.
 
-每个用例包含关联需求/AC、前置条件、输入与操作、预期结果和可观察断言。执行结果另附实际版本、环境、日期和证据。已有单元测试不代替真实端到端验证；未执行的测试设计不称为测试通过。
+Each test case includes linked requirements/acceptance criteria, preconditions, inputs and actions, expected results, and observable assertions. Record execution separately with actual version, environment, date, and evidence. Existing unit tests do not replace real end-to-end verification. A test design that has not been executed is not a passing test.
 
-产品价值验证与软件正确性验证分开：通过测试不能证明用户愿意使用、成本下降或竞争优势成立。为价值假设定义可观察结果、基线和衡量窗口；用户数据或实测不足就明确限制，不把演示案例改写成客户成果。
+Validate product value separately from software correctness. Passing tests do not prove that users want the product, costs decreased, or a competitive advantage exists. Define observable outcomes, a baseline, and a measurement window for each value hypothesis. If user data or measurements are missing, state the limitation; do not turn a demo into a customer success story.
 
-部署与发布文档涵盖前置条件、权限、依赖、配置、健康检查、监控告警、升级、备份恢复与回滚。客户操作指南涵盖业务任务和纠错，两者读者和职责不同。
+Deployment and release documentation covers prerequisites, permissions, dependencies, configuration, health checks, monitoring and alerts, upgrades, backup and recovery, and rollback. User guides explain business tasks and recovery from mistakes. These have different audiences and responsibilities.
 
-反馈进入下一个产品判断周期：继续、调整、合并、停止或推迟。文档能够表述决策及依据，但本技能不自动修改生产配置、发送通知或执行发布。
+Feed results into the next product decision cycle: continue, adjust, combine, stop, or defer. Documents can state decisions and evidence, but this Skill does not automatically change production configuration, send notifications, or release software.

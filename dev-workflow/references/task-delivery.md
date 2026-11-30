@@ -1,42 +1,42 @@
-# 任务分解与交付
+# Task Breakdown and Delivery
 
-## 规划时先试走一条路径
+## Walk one path before planning the full release
 
-先由项目主管确认需求、版本范围和验收条件。沿一个代表性的用户场景做概要设计，写出模块唯一职责、关键数据归属、交互顺序和接口清单。接口 Draft 标明提供方、消费方、维护人、交换语义和未决事项。用 Draft 划分任务，详细设计发现边界有误时，回改 Draft 和受影响的任务。
+The project owner first confirms requirements, release scope, and acceptance criteria. Use a representative user scenario for high-level design. State each module's single responsibility, key data ownership, interaction order, and interface inventory. For every interface Draft, name the provider, consumer, owner, exchange semantics, and unresolved questions. Use Drafts to divide work; if detailed design reveals a wrong boundary, update the Draft and affected tasks.
 
-分别记录两类依赖：
+Record two kinds of dependencies separately:
 
-- **开工依赖**决定能否开始实现。独立任务直接推进。可用契约隔离的任务等待对应 Beta 进入可取得的基线。真实协议、事务或环境行为存在关键未知时，先把最小验证安排给具体负责人。
-- **验收依赖**决定何时能证明任务完成。标出需要真实实现、制品、权限或环境的断言。可以先使用共享样例开发，并将正式接线和真实组合验证交给明确的负责人。
+- **Start dependency** determines whether implementation can begin. Independent tasks proceed directly. A task isolated by a contract waits until the required Beta is available in an accessible baseline. If a real protocol, transaction, or environment behavior has a critical unknown, assign a minimal verification task to a specific owner first.
+- **Acceptance dependency** determines when completion can be proven. Identify assertions that require a real implementation, artifact, permission, or environment. Development may start with shared examples; assign formal wiring and verification of the real composition to a named owner.
 
-优先安排能解除实际阻塞的契约。提供方与消费方逐组详设，对齐后优先提交可供引用的 Beta。每组交付即解锁相应任务，独立工作并行推进。交互语义、原生接口和插件装配按 `dev-design-guardrails` 执行，验证分工和证据失效按 `dev-test-engineering` 执行。Skill 版本标识协作规则，Draft / Beta 标识项目契约的成熟度。
+Prioritize contracts that remove actual blockers. Providers and consumers complete detailed design together, then publish a citable Beta as early as possible. Each delivered contract unlocks its dependent tasks while independent work proceeds in parallel. Follow `dev-design-guardrails` for interaction semantics, native interfaces, and plugin assembly. Follow `dev-test-engineering` for verification ownership and evidence invalidation. Skill versions identify collaboration rules; Draft/Beta identify project-contract maturity.
 
-任务卡记录负责人、开工依赖、验收依赖、交付结果及下游、允许写入的代码与文档路径、共享文件合入人、权威文档或契约版本、验收断言与取证人。给每个开发者或 AI 同一份可取得的基线和样例入口。版本负责人用关键验收条件反查断言和证据归属。检查循环依赖、无人负责的接线和共享文件的写入重叠。
+Each task card records its owner, start dependencies, acceptance dependencies, deliverable and downstream work, permitted code/document write paths, shared-file integrator, authoritative document or contract version, acceptance assertions, and evidence owner. Give every developer or AI the same accessible baseline and example entry point. The release owner traces key acceptance criteria to assertions and evidence owners. Check for circular dependencies, unowned wiring, and overlapping writes to shared files.
 
-两个结果能分别失败、分别交接，或一个结果已可评审却还要等另一个环境时，沿这条界线拆卡。必须在同一事务或同一次故障窗口观察的行为保留在一起。用团队一次正常评审能检查的工作量估算颗粒度。每张卡包含相应实现、验证和必要使用说明，避免到版本末尾才补整批功能测试。接线与系统演练各自有具体的路径和断言。
+Split work along a boundary when the two outcomes can fail or be handed off separately, or when one outcome is reviewable but must wait for the other's environment. Keep behavior together when it must be observed within the same transaction or fault window. Estimate a card at a size the team can review normally. Each card includes the relevant implementation, verification, and necessary usage notes; do not postpone all feature tests until the end of a release. Wiring and system exercises each need concrete paths and assertions.
 
-## 创建与维护版本任务清单
+## Create and maintain release task checklists
 
-1. **先建总清单。** 在版本过程目录复用或创建一份总清单。将拆好的可交接结果各写成一张任务卡，沿用现有 ID，为每张卡设置独立于标题和排序的稳定锚点。卡上维护唯一的完成勾选框，填入上文约定的负责人、依赖、可写路径、交付物与验收分工。已有清单迁移时保留进度、证据和待决事项。
-2. **再按分工建子清单。** 每条工作线各有一个入口，总清单列出这些入口。子清单只写标题、返回总清单的链接，以及逐项指向总清单锚点的“任务 ID + 标题”链接。每张可认领卡只归属一份主分工子清单。跨工作线的依赖在总卡上引用对方 ID。文件示例见[中间任务材料](artifact-patterns.md#中间任务材料)。
-3. **交接前核对。** 从各子清单打开任务卡并返回；逐项比对总卡 ID 与各子清单主归属 ID，检查遗漏、重复、无效锚点以及被复制的状态或验收正文。另从版本承诺反查是否都有对应的交付和验收任务。
-4. **执行中维护。** 负责人在分配的独立路径提交成果及验证证据，协调人在总清单对应卡片更新状态与证据链接。改名、移组或拆卡时一并更新受影响的索引；拆卡保留原 ID 和拆分去向，进度只统计仍可独立验收的任务。总清单与子清单随该版本过程材料按既有规则清理。
+1. **Create the master checklist first.** Reuse or create one master checklist in the release's process directory. Give every decomposed, handoff-ready result its own task card. Preserve existing IDs and give each card a stable anchor independent of its title and ordering. Maintain one completion checkbox per card and fill in the owner, dependencies, permitted paths, deliverable, and acceptance responsibilities agreed above. When migrating an existing checklist, preserve progress, evidence, and open decisions.
+2. **Create workstream indexes.** Give each workstream one entry page and list those entry pages in the master checklist. Each index contains only a title, a link back to the master checklist, and links of the form “task ID + title” to the relevant master-card anchors. Each claimable card belongs to exactly one primary workstream index. Cross-workstream dependencies link to the other task ID from the master card. See the [intermediate work-materials example](artifact-patterns.md#intermediate-work-materials).
+3. **Check handoffs.** Open each task from its workstream index and return to the master. Compare master-card IDs with primary assignment IDs in the indexes. Check for omissions, duplicates, invalid anchors, and copied status or acceptance text. Trace release commitments back to their delivery and acceptance tasks.
+4. **Maintain during execution.** Owners deliver results and verification evidence in their assigned isolated paths. The coordinator updates status and evidence links on the corresponding master cards. Update affected indexes when tasks are renamed, moved, or split. A split preserves the original ID and records where work moved; progress counts only tasks that can still be accepted independently. Clean up the master and indexes with the release's process materials according to existing rules.
 
-## 从契约提交到第一条真实路径
+## From contract handoff to the first real path
 
-Beta 交接记录契约路径、提交或制品版本、消费样例入口，以及提供方、消费方、接线负责人。由指定负责人分别确认两次交接：
+Record the Beta contract path, commit or artifact version, consumer-example entry point, provider, consumer, and integration owner. The designated owners confirm each of two handoffs separately:
 
-- **Beta 可供开工。** 消费方从共享基线取得指定版本，在提供方真实实现尚未接入时正常引用契约并运行消费样例，记录结果后按该版本开工。
-- **真实集成通过。** 第一对真实实现就绪后，接线负责人从系统正常入口验证装配和用户路径，记录实际组合版本及证据后确认集成状态。
+- **Beta is ready for consumers.** The consumer obtains the specified version from the shared baseline, references the contract successfully, and runs the consumer example before the provider's real implementation is connected. Record the result, then start work against that version.
+- **Real integration passes.** Once the first real implementations are ready, the integration owner verifies the assembled system and user path through the normal entry point. Record the actual composition and evidence before marking integration complete.
 
-发现必须改变契约时，由维护人回到权威定义协调迁移，更新受影响的任务和验证范围。
+If the contract must change, its owner coordinates migration through the authoritative definition and updates affected tasks and verification scope.
 
-## 分配验收与记录证据
+## Assign acceptance and record evidence
 
-每张任务卡写明要证明的断言和取证人，验收时引用实际结果。测试层级、证据失效、重跑范围和发布判定统一使用 `dev-test-engineering` 的「分工验证与发布判定」及 `references/evidence-and-matrix.md`。任务清单记录本次判定与证据链接。
+Every task card states the assertions to prove and who collects the evidence; acceptance references actual results. Use `dev-test-engineering` and `references/evidence-and-matrix.md` for verification layers, invalidated evidence, rerun scope, and release decisions. Record the decision and evidence links for this run in the task checklist.
 
-## 打勾、交接与纠偏
+## Completion, handoff, and correction
 
-- 完成卡记录结果、制品版本、命令或证据链接及剩余边界。下游仍待验证的组合行为由接线卡或演练卡承接。发布汇总只检查已约定的承诺和未决风险。
-- 续作先读当前卡、直接依赖及上次失败摘要，按需打开日志；共享证据只保存一次。状态更新只写新增结果、阻塞原因和下一步。
-- 同一张卡反复等待、同一套回归多次运行、或困难任务集中在末尾时，查明是职责过宽、环境排队、共同写入口还是风险尚未验证。拆出已可验收的结果，给剩余风险指定负责人，记录原卡与子卡的关系。用已贯通的路径和仍未证明的风险判断进度，保留原有验收承诺。
+- A completed card records the outcome, artifact version, command or evidence link, and remaining boundaries. An integration or exercise card owns combined behavior that downstream work has not yet verified. The release summary checks only agreed commitments and unresolved risks.
+- To resume work, read the current card, direct dependencies, and the last failure summary first; open logs as needed. Store shared evidence once. A status update records only new results, blockers, and next steps.
+- If one card repeatedly waits, the same regression suite runs repeatedly, or difficult tasks accumulate at the end, investigate over-broad ownership, environment queues, shared write paths, or unverified risk. Split results that can already be accepted, assign an owner to each remaining risk, and record the relationship between the original and child cards. Report progress from paths already connected and risks still unproven; preserve the original acceptance commitments.

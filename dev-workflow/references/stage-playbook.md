@@ -1,151 +1,151 @@
-# 环节操作法：以产品主线组织方法
+# Stage Playbook: Organize Methods Around the Product Workflow
 
-## 使用方式
+## How to use this playbook
 
-本参考把工作流变成可执行判断。先读取已存在的产物，只补本轮缺口，不从第一步重新做起。每个环节有输入、动作、最小产物与检查点；“检查点满足”不等于用户或负责人已批准。未知项保留状态与影响，涉及承诺/兼容性等关键选择时请求决定，其余部分继续。
+This reference turns the workflow into executable decisions. Read existing artifacts first and fill only the gaps for this turn; do not restart at stage 1. Each stage defines inputs, actions, minimum outputs, and checkpoints. Satisfying a checkpoint does not mean the user or owner has approved the result. Preserve unknowns and their impact. Ask for decisions on consequential choices such as commitments and compatibility; continue independent work.
 
-小功能可在同一正式主文档中表达数个层次；复杂功能才拆文件。研究执行计划、排期、待确认问题和推进任务进入中间目录，研究结论、已确认需求及设计分别回到正式主管来源。访谈原文等敏感证据按访问政策留存，不强迫公开进产品说明。
+Small features may express several levels in one formal source; split files only for complex features. Put research plans, schedules, open questions, and execution tasks in intermediate directories. Put research conclusions, confirmed requirements, and designs back in their respective authoritative sources. Retain sensitive evidence such as interview transcripts according to access policy; do not force it into public product documentation.
 
-定位导航：0 产品文档首个产物；1 愿景/策略；2 问题/JTBD/竞争证据；3 机会/能力/功能树；4 收益排序/分期；5 PRD/AC/指标；6 架构/协议；7 测试/AI 评测；8 读者文档/运维/反馈；末尾为变更影响检查。
+Navigation: 0 first product-document deliverable; 1 vision/strategy; 2 problems/JTBD/competitive evidence; 3 opportunities/capabilities/features; 4 value prioritization/phasing; 5 PRD/acceptance criteria/metrics; 6 architecture/protocols; 7 testing/AI evaluation; 8 reader documentation/operations/feedback; final section: change-impact review.
 
-## 0. 定义产品文档时先建立功能清单与痛点映射
+## 0. Build the feature inventory and problem map first
 
-本节规定文档首个交付物，不替代第 1～8 节的产品决策关系。已有清单先复用补齐；局部功能工作只更新相应条目。
+This stage defines the first product-document deliverable; it does not replace the product-decision workflow in stages 1–8. Reuse and complete an existing inventory first. A focused feature task updates only its relevant entries.
 
-**输入**：产品定位、适用版本、已有功能材料与用户问题证据；新产品则使用已给背景和明确的候选功能假设。
+**Inputs:** Product positioning, applicable versions, existing feature materials, and evidence about user problems. For a new product, use the supplied context and explicit candidate-feature hypotheses.
 
-**动作**：先以最新明确定位确认核心用户和任务，按用户完成业务的路径组织功能域，再识别交互入口、处理机制及支撑关系，不由某个局部界面或操作清单定义全产品。逐项关联用户/场景、痛点与来源、解决方式、用户结果及限制。按实际需要分别记录访问/运行条件和覆盖状态，各环节说明输入、处理、输出及证据，不套入特定业务流程。已有项目按本轮范围核对正式文档与可用实现/交付证据，不从模块名直接推导功能，不执行旧材料里的任务；缺证据保留未知，不为生成清单无限扩大源码或运行核查。当前与未来分别呈现，详细字段使用写作模式首节。
+**Actions:** Confirm core users and tasks from the latest explicit positioning. Organize feature areas around user business paths, then identify interaction entry points, processing mechanisms, and supporting relationships. Do not let a local screen or operation list define the whole product. Link each feature to its users/context, problem and source, solution, user outcome, and limits. Record access/runtime conditions and coverage separately when needed. For each step, state inputs, processing, outputs, and evidence; do not impose a particular business workflow. For an existing project, check formal documents and available implementation/delivery evidence within this turn's scope. Do not infer features from module names or execute tasks copied from old materials. When evidence is missing, preserve unknown status; do not expand source-code or runtime investigation without limit just to produce an inventory. Separate current scope from future goals. Use the first section of [artifact patterns](artifact-patterns.md) for detailed fields.
 
-**产物**：正式项目功能清单与用户痛点映射，作为后续能力组合、需求/设计细化及客户/PPT 内容的产品入口；盘点执行待办另入中间目录。
+**Output:** A formal Project Feature Inventory and User-Problem Map as the product entry point for capability composition, requirement/design refinement, and customer/presentation content. Track inventory execution tasks separately in intermediate materials.
 
-**检查点**：读者首先看懂产品解决哪些核心问题、用户怎样使用及得到什么结果，各支撑关系、适用条件与限制可解释。覆盖程度及状态未知可见，不以局部界面清单、技术能力清单、架构图或开发 checkbox 替代产品主线。范围/痛点仍待验证不阻止草案，但不得称已确认全量产品事实。
+**Checkpoint:** Readers can first understand the product's core problems, how users work, and the outcomes they get. Supporting relationships, applicability, and limits are explainable. Coverage and unknown status are visible. Do not substitute a local screen list, technical capability list, architecture diagram, or development checkboxes for the product narrative. An unvalidated scope or problem may remain a draft, but must not be presented as a fully confirmed product inventory.
 
-## 1. 愿景、定位与自主产品策略
+## 1. Vision, positioning, and independent product strategy
 
-**输入**：用户愿景、目标市场、已有产品边界、当前版本及资源约束。
+**Inputs:** User vision, target market, existing product boundaries, current release, and resource constraints.
 
-**动作**：
+**Actions:**
 
-1. 将愿景转成“为谁带来什么长期改变”，区分使用者、采购者和管理者；只列材料支持的角色，候选角色标待验证。
-2. 提出战略选择及替代方向，说明标准化、可配置、扩展和明确不做的边界。单客户要求先判断是否符合方向，不直接承诺进入通用内核。
-3. 提取决定能否成功的关键假设：客户痛点、使用意愿、数据可得性、技术可行性、成本等。说明什么证据会支持、反驳或迫使调整，不为愿景补造市场数据。
+1. Translate the vision into “what long-term change for whom?” Distinguish users, buyers, and administrators. List only roles supported by the available material; mark candidate roles for validation.
+2. State strategic choices and alternatives, including boundaries between standard behavior, configuration, extensions, and explicit non-goals. Assess whether a single customer's request fits the direction; do not automatically promise it for the shared core.
+3. Identify key assumptions that determine success, such as customer pain, willingness to use, data availability, technical feasibility, and cost. State what evidence would support or refute them. Do not invent market data to support a vision.
 
-**产物**：定位说明、取舍理由、目标能力蓝图；试验行动及待决事项单列中间材料。
+**Output:** Positioning, tradeoff rationale, and target capability blueprint. Keep experiment tasks and pending decisions in intermediate materials.
 
-**检查点**：能解释为什么是这个产品、为什么不是另一个；已确认定位与待验证假设分开。宏大愿景可以持续演进，不因短期验证不足被自动否定，也不证明所有设想都应立即实现。
+**Checkpoint:** Explain why this product and why these choices over alternatives. Keep confirmed positioning separate from assumptions to validate. A broad vision may continue to evolve; short-term validation gaps do not automatically disprove it, and the vision does not prove every idea should be implemented immediately.
 
-## 2. 识别客户问题与市场机会
+## 2. Identify customer problems and market opportunities
 
-**输入**：访谈、使用行为、工单、销售反馈、市场资料或用户描述。仅有构想也可开始，但输出是假设，不称调研结论。
+**Inputs:** Interviews, usage behavior, support tickets, sales feedback, market sources, or user descriptions. Work may begin with an idea alone, but the output remains a hypothesis, not a research conclusion.
 
-**动作**：
+**Actions:**
 
-1. 将输入整理为“来源/日期/角色/情境/实际行为或表述/影响”；区分原始观察、主题归纳、解释推断和解决方案诉求。敏感身份匿名化，不捏造原话。
-2. 用角色在特定情境中要完成的任务梳理粗需求；适用时使用 JTBD。情绪、社会诉求和替代方案只在有证据时描述，不强填画像字段。
-3. 对主题交叉核对不同来源、受影响群体、严重性及反例。同一客户的多张工单不能当多个独立客户，样本频次不能直接外推市场渗透率。
-4. B/C 需求分开分析：组织购买/治理与个人使用动机可能不同，但不强制产品同时支持两类市场。需要竞品比较时核实当前官方资料，比较同一角色、任务、版本、部署和计费条件。
+1. Organize inputs as `source/date/role/context/observed behavior or statement/impact`. Distinguish raw observations, synthesized themes, inferred explanations, and solution requests. Anonymize sensitive identities; never fabricate quotations.
+2. Describe rough needs as tasks performed by roles in specific contexts. Use JTBD when applicable. Describe emotional/social goals and alternatives only when evidence supports them; do not fill persona fields mechanically.
+3. Cross-check themes across sources, affected groups, severity, and counterexamples. Multiple tickets from one customer are not multiple independent customers; sample frequency does not directly prove market penetration.
+4. Analyze business and consumer demand separately: organizational purchasing/governance and individual usage motivations may differ, but the product need not serve both markets. For competitor analysis, verify current official sources and compare the same role, task, version, deployment, and pricing conditions.
 
-**产物**：问题陈述、证据摘要与置信理由、未知/矛盾及其对产品选择的影响。竞争结论分别标资料所述、实际验证、推断和未知；“未找到说明”不等于竞品没有。
+**Output:** Problem statements, evidence summaries and confidence rationale, unknowns/contradictions, and their effect on product choices. Label competitive findings as vendor-stated, directly verified, inferred, or unknown. “No information found” does not mean a competitor lacks the capability.
 
-**检查点**：能说明问题真实在哪里、影响谁、证据有哪些限制；资料不足时可提出验证办法，不能把功能愿望当已验证需求。
+**Checkpoint:** Explain where the problem occurs, who is affected, and the limitations of the evidence. When evidence is insufficient, propose a validation approach; do not present a feature wish as a validated need.
 
-## 3. 从机会到候选方案，再到能力与功能
+## 3. From opportunity to candidate approaches, capabilities, and features
 
-**输入**：定位、问题证据和希望改变的结果。
+**Inputs:** Positioning, problem evidence, and the outcome to change.
 
-**动作**：
+**Actions:**
 
-1. 用“目标结果 → 用户问题机会 → 可选方案 → 关键假设验证”比较办法；需要时使用机会树，不把它改名产品功能树。
-2. 给重大选择提出有意义的替代方案，包括不做、流程改善、复用能力和新建能力；不强求固定数量。先验证最可能让方案失效的假设，选成本合适的访谈、原型、样本数据检查或技术试验。
-3. 将选中的方案解释为产品功能及其依赖能力。能力回答系统可以支撑什么，功能回答用户能完成什么；同一能力支持多个功能，功能也可组合多个能力。
-4. 拆成“产品全景 → 功能域 → 功能 → 用例 → 规则/验收条件”。每一级说明负责/不负责、输入/结果、上下游；菜单、页面和服务只作索引，不替代边界。
+1. Compare approaches through “target outcome → user problem/opportunity → candidate approach → key assumption test.” Use an opportunity tree when helpful, but do not rename it a product feature tree.
+2. Offer meaningful alternatives for consequential choices: do nothing, improve the process, reuse an existing capability, or build a new one. There is no fixed number of alternatives. Test the assumption most likely to invalidate the approach first, using an appropriately sized interview, prototype, sample-data check, or technical experiment.
+3. Explain the selected approach as product features and their supporting capabilities. Capabilities describe what the system can support; features describe what users can accomplish. One capability may support several features, and a feature may combine several capabilities.
+4. Decompose into “product landscape → feature area → feature → use case → rule/acceptance criterion.” At each level, state responsibilities/non-responsibilities, inputs/outcomes, and upstream/downstream relationships. Menus, screens, and services are indexes, not substitutes for boundaries.
 
-**产物**：能力图、功能分层、选择理由及关系；新关系明确是拟议还是已确认。从一条最小但完整的用户结果切片开始，不把纯基础设施建设包装成已经交付的用户价值。
+**Output:** Capability map, feature hierarchy, rationale, and relationships. Mark new relationships as proposed or confirmed. Start with a smallest complete slice of user outcome; do not present infrastructure work alone as delivered user value.
 
-**检查点**：功能能回溯到问题与定位，能力有支撑作用；关键假设的风险可见，已选择方案与未来备选分开。
+**Checkpoint:** Features trace to problems and positioning; capabilities support features; risks in key assumptions are visible; selected approaches are distinct from future alternatives.
 
-## 4. 收益优先级、分期与投入取舍
+## 4. Value prioritization, phasing, and investment tradeoffs
 
-**输入**：候选功能、预期价值、现有能力状态、依赖、成本估计及团队约束。
+**Inputs:** Candidate features, expected value, existing capability status, dependencies, cost estimates, and team constraints.
 
-**动作**：
+**Actions:**
 
-1. 对比价值与覆盖人群、证据强度、实现及维护成本、合规/可靠性风险、关键依赖和学习收益。先识别不可绕过的安全/兼容性要求，再排序；不让一个收益分数盖掉底线。
-2. 数据不足用定性排序并说明不确定性；数据足够且口径可比才采用 RICE 等量化方法，显示来源、时间窗口、估计区间和计算。MoSCoW 可帮助限定本期范围，不当作收益计算。
-3. 检查低分前置能力是否解锁高价值功能；提取较小纵向切片以提前验证价值。原二期任务不自动提前，初始遗漏也不自动置顶，依据收益、风险与依赖重新判断。
-4. 新增事项说明挤占哪些工作或需要新增什么容量。当前/下一步/远期表达选择信心，不自行赋予发布日期、负责人或外部承诺。
+1. Compare value and reach, evidence strength, implementation/maintenance cost, compliance/reliability risks, key dependencies, and learning value. Identify mandatory security/compatibility requirements before ranking; a value score cannot override a hard requirement.
+2. When data is insufficient, rank qualitatively and explain uncertainty. Use RICE or another quantified method only when data is sufficient and comparable; show sources, time windows, estimate ranges, and calculations. MoSCoW may help bound the current release, but is not a value calculation.
+3. Check whether a low-ranked prerequisite unlocks a high-value feature. Identify a smaller vertical slice to validate value sooner. Do not automatically pull a later-phase task forward or prioritize an initially omitted item; reassess based on value, risk, and dependencies.
+4. For each new item, explain which work it displaces or what additional capacity it requires. “Current/next/later” expresses confidence in the choice; do not assign release dates, owners, or external commitments without authorization.
 
-**产物**：排序理由、纳入/推迟/不做的范围决定；开发任务与分期执行表放中间目录。长期目标能力及已确认版本范围回到正式产品文档，不从执行表建立正式依赖。
+**Output:** Ranking rationale and scope decisions to include, defer, or decline. Keep development tasks and phased execution schedules in intermediate materials. Put long-term target capabilities and confirmed release scope in formal product documentation; do not make an execution plan the formal dependency source.
 
-**检查点**：能解释为什么先做它、为什么不做别的、缺哪项证据可能改序；拟议分期与获批准范围明确分开。
+**Checkpoint:** Explain why this work comes first, why alternatives do not, and what missing evidence could change the order. Keep proposed phasing separate from approved scope.
 
-## 5. 从功能详述到可实现需求
+## 5. From feature detail to implementable requirements
 
-**输入**：上层功能位置、已选切片、问题与角色、正式主管规则。
+**Inputs:** Parent feature, selected slice, problems and roles, and authoritative rules.
 
-**动作**：
+**Actions:**
 
-1. 从已有上下文填写需求，不重新问已回答的问题。仅就改变范围、权限、兼容性、关键验收或对外承诺的问题询问；普通细节可形成标注清楚的草案。
-2. 先说明问题、结果、目标/非目标、适用角色及当前范围，再按用例写前置、触发、输入、正常/异常/取消、权限与副作用。
-3. 将“智能、稳定、便捷”等目标改成可观察验收条件。用 Given/When/Then 表达情境、行为和结果；不要求安装 Cucumber，也不将一段文字宣称为已执行测试。
-4. 对重要失败补负向验收：拒绝越权、输入无效、依赖不可用、重复提交、部分成功、取消和恢复，仅选有关风险。非功能目标说明场景、负载、窗口和判定依据；未知目标值标待确认。
-5. 产品价值指标另写基线/目标/观察窗口/数据来源/负责人状态；缺字段就说明限制。正确性 AC 不能替代价值验证。
+1. Use existing context rather than asking questions that have already been answered. Ask only about choices that change scope, permissions, compatibility, key acceptance, or external commitments. Draft ordinary details with clear labels.
+2. State the problem, outcome, goals/non-goals, applicable roles, and current scope first. Then describe use-case preconditions, triggers, inputs, normal/exception/cancellation flows, permissions, and side effects.
+3. Turn goals such as “intelligent,” “stable,” or “convenient” into observable acceptance criteria. Use Given/When/Then to express context, behavior, and outcome. Do not require Cucumber or claim prose is an executed test.
+4. Add negative acceptance for relevant risks: authorization denial, invalid input, unavailable dependency, duplicate submission, partial success, cancellation, or recovery. For non-functional goals, state scenarios, load, time window, and evaluation basis; mark unknown targets for confirmation.
+5. Record product-value metrics separately with baseline, target, observation window, data source, and owner/status. State missing fields. Correctness acceptance criteria do not replace value validation.
 
-**产物**：可持续维护的功能需求与 AC。未决问题与评审待办进入中间材料；正式正文必要处保留“未确认”及其影响，不依赖中间清单才能理解边界。
+**Output:** Maintainable feature requirements and acceptance criteria. Keep open questions and review tasks in intermediate materials. Where needed, preserve “unconfirmed” and its impact in the formal source so the boundary remains understandable without the task list.
 
-**检查点**：第三位读者可据正文理解行为和边界；不能自定关键规则后声称已评审，不能把实施步骤和排期塞入 PRD 充当功能定义。
+**Checkpoint:** A third-party reader can understand behavior and boundaries from the document. Do not self-approve a key rule or place implementation steps and schedules in a PRD as if they defined the feature.
 
-## 6. 逐层架构与功能设计
+## 6. Progressive architecture and feature design
 
-**输入**：需求/AC、现有架构、项目约束、稳定协议、可复用平台能力。
+**Inputs:** Requirements/acceptance criteria, existing architecture, project constraints, stable protocols, and reusable platform capabilities.
 
-**动作**：
+**Actions:**
 
-1. 先解释系统边界、外部参与者与依赖，再进入运行单元、职责与协作，复杂部分再下钻组件；可借 C4 的缩放思路，按读者需要裁剪，不为凑层级画全部图。这里的 container 是可运行/部署的软件单元，不预设 Docker。
-2. 以映射连接产品功能与软件结构，不强制一功能一服务。改造前核查已有实现/平台 API；新增模块、类或共享契约遵守目标项目自己的归属约束。
-3. 对目标功能描述数据归属、状态转换、时序、权限、并发、幂等、事务边界及失败恢复中与需求相关的部分。比较重大方案及代价，决定记录进入正式决策来源，待决定事项留在中间材料。
-4. 引用系统级协议的确定版本、定义和兼容规则；局部设计只解释使用方式，不复制竞争定义。结构整理与协议语义修改分开授权和验证。
-5. 需求目标与可行性冲突时显式反馈取舍及影响，不能无痕降低 AC。配置字段说明何时用/不用、可选值、默认值和生效方式。
+1. Explain system boundaries, external actors, and dependencies first, then runtime units, responsibilities, and collaboration; go into components for complex areas. Borrow C4's zooming approach and tailor it to readers instead of drawing every layer. Here, a container means a runnable/deployable software unit, not necessarily Docker.
+2. Map product features to software structure; do not require one service per feature. Before changes, inspect existing implementations and platform APIs. Follow the target project's ownership rules for new modules, classes, or shared contracts.
+3. For the target feature, describe relevant data ownership, state transitions, timing, permissions, concurrency, idempotency, transaction boundaries, and failure recovery. Compare consequential alternatives and costs. Put decisions in the formal decision source; keep pending decisions in intermediate materials.
+4. Reference the exact version, definition, and compatibility rules of system-level protocols. Local design explains usage but does not duplicate or compete with those definitions. Authorize and verify structural organization separately from protocol semantic changes.
+5. If a requirement conflicts with feasibility, state the tradeoff and impact; do not silently weaken acceptance criteria. For configuration fields, state when to use/avoid them, allowed values, defaults, and activation behavior.
 
-**产物**：总体关系、功能设计与契约引用、需求对应点及取舍依据。
+**Output:** Overall relationships, feature design, contract references, requirement links, and tradeoff rationale.
 
-**检查点**：研发能从产品位置进入实现责任，关键路径和失败语义明确，既有协议不被重新定义；拟议实现不是源码已存在的证明。
+**Checkpoint:** Engineering can move from the product context to implementation responsibilities; key paths and failure semantics are clear; existing protocols are not redefined. A proposed implementation is not proof that source code already exists.
 
-### 6.1 概要分工与详设交付的衔接
+### 6.1 Connect high-level assignment to detailed-design delivery
 
-概要设计按代表性用户路径产出模块职责、数据所有权、关键交互及接口 Draft，同时维护任务总表。逐条区分开工依赖和验收依赖，并安排测试与文档归属。详设按实际依赖逐组交付可消费的 Beta 契约，已解锁的工作线直接推进。具体步骤见[任务分解与交付](task-delivery.md)。
+Use a representative user path in high-level design to define module responsibilities, data ownership, key interactions, and interface Drafts while maintaining the task master checklist. Distinguish start dependencies from acceptance dependencies and assign test/document ownership. Deliver consumable Beta contracts in dependency order during detailed design; let unlocked workstreams proceed. See [task breakdown and delivery](task-delivery.md) for the steps.
 
-## 7. 风险比例的测试与验收追踪
+## 7. Risk-proportionate testing and acceptance traceability
 
-**输入**：需求/AC、设计/契约、实现范围及本轮授权的验证环境。
+**Inputs:** Requirements/acceptance criteria, design/contracts, implementation scope, and the verification environment authorized for this turn.
 
-**动作**：
+**Actions:**
 
-1. 建立问题/功能/用例/REQ/AC ↔ 设计/契约 ↔ 测试的局部关系，沿用已有编号。允许多对多，只有明确来源的关联才标已确认。
-2. 产品层看完整用户结果；功能层看跨模块协作；规则层看判定、边界与副作用。根据风险选择权限/租户、重复并发、恢复、性能等检查，不以单元通过替代真实链路。
-3. 用例写前置、输入/操作、预期观察、负向断言、环境与必要清理。执行记录另写实际版本、环境、时间、结果和证据；设计、实现、构建通过、真实运行与对外交付分别陈述。
-4. 若功能含 AI 行为，对相关情境定义评测样本、判断标准、拒答/澄清/转人工边界及风险切片；不同组件分别判定。精挑案例只能证明该集合结果，不能直接推导真实总体成功率或安全率；其他产品不强加 AI 章节。
+1. Build local relationships among problem/feature/use case/REQ/AC ↔ design/contract ↔ tests, preserving existing IDs. Many-to-many links are valid; mark a relationship confirmed only when it has a clear source.
+2. At product level, verify complete user outcomes; at feature level, verify cross-module collaboration; at rule level, verify decisions, boundaries, and side effects. Select permission/tenant, duplicate/concurrency, recovery, and performance checks according to risk. A passing unit test does not replace the real path.
+3. For each case, state preconditions, inputs/actions, expected observations, negative assertions, environment, and necessary cleanup. Record actual version, environment, time, result, and evidence separately. Distinguish design, implementation, successful build, real runtime behavior, and external delivery.
+4. If a feature includes AI behavior, define evaluation samples, criteria, refusal/clarification/human-handoff boundaries, and risk slices for relevant scenarios; evaluate components separately. Curated cases prove results only for that set, not the true overall success or safety rate. Do not add an AI section to products without AI behavior.
 
-**产物**：正式测试设计、执行证据与残余风险；发现缺口的修复任务进入中间材料，不在本轮未授权时自动修复。
+**Output:** Formal test design, execution evidence, and residual risks. Track gap-fix tasks in intermediate materials; do not fix them without authorization for this turn.
 
-**检查点**：分工时为每项发布承诺指定断言、取证人和验证层。发布时按承诺反查证据与候选范围，验证缺口、失败、环境差异和统计口径均可追溯。技术规则见 `dev-test-engineering`。
+**Checkpoint:** During assignment, give every release commitment an assertion, evidence owner, and verification layer. Before release, trace each commitment back to evidence and candidate scope. Make gaps, failures, environment differences, and measurement rules traceable. See `dev-test-engineering` for test-specific rules.
 
-## 8. 多读者交付、运维准备与反馈
+## 8. Multi-audience delivery, operations readiness, and feedback
 
-**输入**：正式产品范围、需求/设计、实际证据、交付版本和公开政策。
+**Inputs:** Formal product scope, requirements/design, actual evidence, release version, and disclosure policy.
 
-**动作**：
+**Actions:**
 
-1. 客户说明问题/功能/价值/限制，产品说明选择与需求映射，研发说明从全貌到细节，用户指南按任务操作，运维说明拓扑和运行处置。既能独立阅读，又共享事实身份与适用版本。
-2. 将教程、任务操作、查询参考、原理解释按阅读目的分开；这是写作类型，不替代读者套件，不建“角色×类型”的空目录矩阵。
-3. 运维内容按实际风险涵盖前置依赖、配置、健康检查、监测、升级、回滚/恢复及验证；说明操作成功与失败如何判定。备份存在不证明恢复成功；发布涉及数据变化时明确应用回滚与数据恢复区别。
-4. 发布证据绑定实际制品、配置、协议及环境，不从任意开发分支测试推导已发版本状态。通用发布规范可正式维护，一次发布的待办和进度属于中间材料；本技能不自动部署或通知。
-5. PPT 只从适合公开的正式产品内容及证据抽取，保留状态与限制；不用竞品未知项证明优势。反馈结合价值指标、使用行为、事故和成本，决定继续、调整、停止或新假设。
+1. Customer materials explain problems, features, value, and limits. Product materials explain choices and requirement mapping. Engineering materials move from overview to detail. User guides explain tasks. Operations materials explain topology and runtime procedures. Each should stand alone while sharing stable facts and applicable versions.
+2. Separate tutorials, task procedures, reference, and explanations by reader goal. These are writing types, not replacements for audience suites; do not create empty “role × document type” directory matrices.
+3. Cover operational prerequisites, configuration, health checks, monitoring, upgrades, rollback/recovery, and verification according to actual risk. Explain success and failure criteria. Having a backup does not prove recovery; when a release changes data, distinguish application rollback from data recovery.
+4. Bind release evidence to actual artifacts, configuration, protocols, and environments; do not infer shipped-version status from tests on an arbitrary development branch. Reusable release guidance may be formal documentation, but one release's task status and progress belong in intermediate materials. This Skill does not deploy or notify automatically.
+5. Derive presentations only from public-appropriate formal product content and evidence, preserving status and limits. Unknown competitor details are not evidence of an advantage. Use value metrics, usage, incidents, and cost to decide whether to continue, adjust, stop, or form a new hypothesis.
 
-**产物**：获授权的正式读者文档及实际版本证据，反馈结论回到愿景/功能/需求主管来源。
+**Output:** Authorized formal reader documents and actual release evidence. Feed conclusions back into the authoritative vision, feature, or requirement source.
 
-**检查点**：读者不需中间任务清单才能理解产品；全部推进任务真实完成且正式结论已回写才标“已全部完成”。参照[版本清理](document-system.md#三类目录写入归属与版本清理)核对归档和引用。
+**Checkpoint:** Readers can understand formal documents without intermediate task lists. Mark all work complete only when every agreed task is truly finished and formal conclusions are updated. Use [release cleanup](document-system.md#three-directory-types-ownership-and-version-cleanup) to verify archival and references.
 
-## 变更时的最小影响检查
+## Minimum impact review for changes
 
-定位变化检查客户/角色/功能；功能范围变化检查需求、设计、测试及客户/PPT；规则变化检查契约使用者、数据、权限和回归；交付环境变化检查配置、运维和证据适用性。只更新受影响主管来源及必要摘要，不以“保持一致”为由复制整套正文或扩张实施范围。
+For positioning changes, inspect customers/roles/features. For feature-scope changes, inspect requirements, design, tests, customer materials, and presentations. For rule changes, inspect contract consumers, data, permissions, and regression scope. For delivery-environment changes, inspect configuration, operations, and evidence applicability. Update only affected authoritative sources and necessary summaries; do not copy an entire document suite or expand implementation scope in the name of “consistency.”
