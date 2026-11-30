@@ -1,15 +1,17 @@
-# Changelog
+# 变更记录
 
-Notable changes to this repository are recorded here.
+[English](CHANGELOG.en.md)
 
-## Unreleased
+本文件记录本仓库的重要变更。
+
+## 未发布
 
 ## [1.1.0] - 2026-11-30
 
-- Update `dev-workflow` with a master checklist using stable task IDs and a link-only index for each workstream; check ownership and links before handoff.
+- 更新 `dev-workflow`：提供一份带稳定任务 ID 的主清单，并为每个工作流提供仅含链接的索引；交接前检查任务归属和链接。
 
 ## [1.0.0] - 2026-11-29
 
-- Release the initial set of three Skills: `dev-workflow` for product and delivery planning, `dev-design-guardrails` for module and contract design, and `dev-test-engineering` for layered verification and release acceptance.
-- Add complete Skill references and metadata, plus cross-agent installers for macOS, Linux, and Windows.
-- Add bilingual READMEs, GitHub issue templates, contribution guidelines, a code of conduct, security and support policies, and the MIT license.
+- 首次提供三项 Skills：`dev-workflow` 用于产品与交付规划，`dev-design-guardrails` 用于模块边界与契约设计，`dev-test-engineering` 用于分层验证与发布验收。
+- 提供完整的 Skill 参考资料和元数据，并附带适用于 macOS、Linux 和 Windows 的跨 Agent 安装脚本。
+- 增加中英文 README、GitHub Issue 模板、贡献指南、行为准则、安全与支持政策，以及 MIT 许可证。

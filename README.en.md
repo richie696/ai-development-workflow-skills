@@ -88,7 +88,7 @@ Use `--dry-run` (PowerShell: `-DryRun`) to preview the planned operations. If a 
 - [Code of Conduct](CODE_OF_CONDUCT.md)
 - [Security Policy](SECURITY.md)
 - [Support](SUPPORT.md)
-- [Changelog](CHANGELOG.md)
+- [Changelog](CHANGELOG.en.md)
 - [MIT License](LICENSE)
 
 ## Skill format and compatibility
